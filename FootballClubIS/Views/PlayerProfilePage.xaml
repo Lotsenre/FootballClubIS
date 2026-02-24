@@ -1,0 +1,286 @@
+<UserControl x:Class="FootballClubIS.Views.PlayerProfilePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="White">
+
+    <!-- Loading overlay -->
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding IsLoading, Converter={StaticResource InverseBoolToVisibility}}">
+            <StackPanel Margin="0">
+
+                <!-- ── Player card (medium green header) ── -->
+                <Grid Margin="16,12,16,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Photo + market value -->
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <Border Background="#E0E0E0"
+                                Width="120" Height="140"
+                                CornerRadius="4"
+                                HorizontalAlignment="Left">
+                            <TextBlock Text="[Фото]"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="#999" FontSize="12"/>
+                        </Border>
+                        <TextBlock Text="{Binding Player.MarketValueDisplay}"
+                                   FontSize="13" FontWeight="Bold"
+                                   Foreground="#2E7D32"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+
+                    <!-- Info card -->
+                    <Border Grid.Column="1"
+                            CornerRadius="6"
+                            BorderBrush="#C8E6C9"
+                            BorderThickness="1"
+                            ClipToBounds="True">
+                        <StackPanel>
+                            <!-- Card header -->
+                            <Border Background="#4CAF50" Padding="12,8">
+                                <TextBlock FontSize="14" FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center">
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0} ({1})">
+                                            <Binding Path="Player.FullName"/>
+                                            <Binding Path="Player.MainPosition"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Border>
+
+                            <!-- Two columns of info -->
+                            <Grid Margin="12,8,12,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left column -->
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding Player.AgeDisplay}"
+                                               FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
+                                    <TextBlock FontSize="12" Margin="0,2" TextWrapping="Wrap">
+                                        <Run Text="Место рождения: "/>
+                                        <Run Text="{Binding Player.PlaceOfBirth}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Margin="0,2">
+                                        <Run Text="Национальность: "/>
+                                        <Run Text="{Binding Player.Nationality}"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Player.HeightDisplay}"
+                                               FontSize="12" Margin="0,2"/>
+                                    <TextBlock FontSize="12" Margin="0,2">
+                                        <Run Text="Амплуа: "/>
+                                        <Run Text="{Binding Player.MainPosition}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Margin="0,2" TextWrapping="Wrap">
+                                        <Run Text="Дополнительная амплуа: "/>
+                                        <Run Text="{Binding Player.SecondaryPosition}"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Player.DominantFootDisplay}"
+                                               FontSize="12" Margin="0,2"/>
+                                </StackPanel>
+
+                                <!-- Right column -->
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock FontSize="12" Margin="0,2">
+                                        <Run Text="Агент: "/>
+                                        <Run Text="{Binding Player.AgentName}"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Player.JoinDateDisplay}"
+                                               FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Player.ContractEndDisplay}"
+                                               FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
+
+                                    <!-- Achievements -->
+                                    <TextBlock Text="Достижения"
+                                               FontSize="12" FontWeight="SemiBold"
+                                               Margin="0,8,0,4"/>
+                                    <TextBlock Text="{Binding Player.Achievements}"
+                                               FontSize="12" TextWrapping="Wrap"
+                                               Foreground="#333"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ── Bottom: Statistics + Value ── -->
+                <Grid Margin="16,12,16,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="260"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Statistics panel -->
+                    <Border Grid.Column="0"
+                            Background="#F9FBE7"
+                            BorderBrush="#C5E1A5" BorderThickness="1"
+                            CornerRadius="6" Padding="12" Margin="0,0,8,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Stat rows -->
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <TextBlock Text="Статистика" FontWeight="Bold"
+                                           FontSize="13" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Игры"              FontSize="12" Margin="0,3"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Player.MatchesPlayed}" FontSize="12" Margin="0,3" FontWeight="Bold"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Голы"              FontSize="12" Margin="0,3"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Player.Goals}"         FontSize="12" Margin="0,3" FontWeight="Bold"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Голевые передачи"  FontSize="12" Margin="0,3"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Player.Assists}"       FontSize="12" Margin="0,3" FontWeight="Bold"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Желтые карточки"   FontSize="12" Margin="0,3"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Player.YellowCards}"   FontSize="12" Margin="0,3" FontWeight="Bold"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Красные карточки"  FontSize="12" Margin="0,3"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Player.RedCards}"      FontSize="12" Margin="0,3" FontWeight="Bold"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- 3 circles -->
+                            <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+                                <!-- Circle 1: Start% -->
+                                <StackPanel Margin="8,0" HorizontalAlignment="Center">
+                                    <Grid Width="80" Height="80">
+                                        <Ellipse Width="80" Height="80"
+                                                 Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                        <Ellipse Width="80" Height="80"
+                                                 Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
+                                                 StrokeDashArray="{Binding Player.StartPercentage, Converter={StaticResource PercentToStrokeDash}}"
+                                                 RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform Angle="-90"/>
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <TextBlock HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="14" FontWeight="Bold" Foreground="#333">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0}%">
+                                                    <Binding Path="Player.StartPercentage"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+                                    <TextBlock Text="Процент игр" HorizontalAlignment="Center"
+                                               FontSize="10" Foreground="#555" TextWrapping="Wrap"
+                                               TextAlignment="Center" MaxWidth="80"/>
+                                    <TextBlock Text="в основе" HorizontalAlignment="Center"
+                                               FontSize="10" Foreground="#555"/>
+                                </StackPanel>
+
+                                <!-- Circle 2: Avg minutes% -->
+                                <StackPanel Margin="8,0" HorizontalAlignment="Center">
+                                    <Grid Width="80" Height="80">
+                                        <Ellipse Width="80" Height="80"
+                                                 Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                        <Ellipse Width="80" Height="80"
+                                                 Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
+                                                 StrokeDashArray="{Binding Player.AvgMinutesPercent, Converter={StaticResource PercentToStrokeDash}}"
+                                                 RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform Angle="-90"/>
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <TextBlock HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="14" FontWeight="Bold" Foreground="#333">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0}%">
+                                                    <Binding Path="Player.AvgMinutesPercent"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+                                    <TextBlock Text="Игровые" HorizontalAlignment="Center"
+                                               FontSize="10" Foreground="#555"/>
+                                    <TextBlock Text="минуты" HorizontalAlignment="Center"
+                                               FontSize="10" Foreground="#555"/>
+                                </StackPanel>
+
+                                <!-- Circle 3: Assists -->
+                                <StackPanel Margin="8,0" HorizontalAlignment="Center">
+                                    <Grid Width="80" Height="80">
+                                        <Ellipse Width="80" Height="80"
+                                                 Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                        <Ellipse Width="80" Height="80"
+                                                 Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
+                                                 StrokeDashArray="{Binding Player.AssistRatePercent, Converter={StaticResource PercentToStrokeDash}}"
+                                                 RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform Angle="-90"/>
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <TextBlock HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="14" FontWeight="Bold" Foreground="#333">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0}%">
+                                                    <Binding Path="Player.AssistRatePercent"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+                                    <TextBlock Text="Ассисты" HorizontalAlignment="Center"
+                                               FontSize="10" Foreground="#555"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Market value panel -->
+                    <Border Grid.Column="1"
+                            Background="#F1F8E9"
+                            BorderBrush="#C5E1A5" BorderThickness="1"
+                            CornerRadius="6" Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Стоимость" FontWeight="Bold"
+                                       FontSize="13" Margin="0,0,0,4"/>
+                            <TextBlock Text="Текущая стоимость:"
+                                       FontSize="11" Foreground="#666"/>
+                            <TextBlock Text="{Binding Player.MarketValueDisplay}"
+                                       FontSize="15" FontWeight="Bold"
+                                       Foreground="#2E7D32" Margin="0,4,0,8"/>
+                            <lvc:CartesianChart Series="{Binding MarketValueSeries}"
+                                                Height="100"
+                                                LegendPosition="Hidden"
+                                                TooltipPosition="Hidden"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Loading indicator -->
+        <Border Background="#80FFFFFF"
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="Загрузка..." HorizontalAlignment="Center"
+                       VerticalAlignment="Center" FontSize="16"/>
+        </Border>
+    </Grid>
+</UserControl>

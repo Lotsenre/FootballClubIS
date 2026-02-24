@@ -1,0 +1,195 @@
+<Window x:Class="FootballClubIS.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:FootballClubIS.ViewModels"
+        xmlns:views="clr-namespace:FootballClubIS.Views"
+        Title="Локомотив Оскол — ИС"
+        Width="1200" Height="750"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <!-- Page → UserControl mapping -->
+        <DataTemplate DataType="{x:Type vm:PlayerProfileViewModel}">
+            <views:PlayerProfilePage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PlayerTrainingsViewModel}">
+            <views:PlayerTrainingsPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PlayerMatchesViewModel}">
+            <views:PlayerMatchesPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PlayerContractViewModel}">
+            <views:PlayerContractPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CoachProfileViewModel}">
+            <views:CoachProfilePage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CoachTrainingsViewModel}">
+            <views:CoachTrainingsPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CoachMatchesViewModel}">
+            <views:CoachMatchesPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CoachPlayersViewModel}">
+            <views:CoachPlayersPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CoachContractViewModel}">
+            <views:CoachContractPage/>
+        </DataTemplate>
+
+        <!-- Sort button style (header) -->
+        <Style x:Key="SortButton" TargetType="Button">
+            <Setter Property="Background"       Value="#4CAF50"/>
+            <Setter Property="Foreground"       Value="White"/>
+            <Setter Property="FontSize"         Value="13"/>
+            <Setter Property="Padding"          Value="16,6"/>
+            <Setter Property="Cursor"           Value="Hand"/>
+            <Setter Property="BorderThickness"  Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#388E3C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="42"/>   <!-- Header -->
+            <RowDefinition Height="*"/>    <!-- Body -->
+        </Grid.RowDefinitions>
+
+        <!-- ═══ HEADER ═══ -->
+        <Grid Grid.Row="0" Background="#1B5E20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>   <!-- sidebar width placeholder -->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Club name -->
+            <TextBlock Grid.Column="0"
+                       Text="ФК «ЛОКОМОТИВ ОСКОЛ»"
+                       Foreground="White"
+                       FontSize="13" FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Margin="12,0,0,0"/>
+
+            <!-- Sort buttons (only for CoachPlayers) -->
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,16,0"
+                        Visibility="{Binding ShowSortButtons, Converter={StaticResource BoolToVisibility}}">
+                <Button Style="{StaticResource SortButton}"
+                        Content="Сортировка по позиции"
+                        Command="{Binding SortByPositionCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Style="{StaticResource SortButton}"
+                        Content="Сортировка по имени"
+                        Command="{Binding SortByNameCommand}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ═══ BODY ═══ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>   <!-- Sidebar -->
+                <ColumnDefinition Width="*"/>     <!-- Content -->
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Grid Grid.Column="0" Background="#1B5E20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Nav items -->
+                <ListBox x:Name="NavListBox"
+                         Grid.Row="0"
+                         ItemsSource="{Binding NavItems}"
+                         SelectedItem="{Binding SelectedNavItem}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Margin="0,16,0,0">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Background"   Value="Transparent"/>
+                            <Setter Property="Foreground"   Value="White"/>
+                            <Setter Property="Padding"      Value="14,8"/>
+                            <Setter Property="Cursor"       Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd"
+                                                Background="{TemplateBinding Background}"
+                                                Padding="{TemplateBinding Padding}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border x:Name="Indicator"
+                                                        Width="10" Height="10"
+                                                        CornerRadius="2"
+                                                        Background="#4CAF50"
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center"/>
+                                                <ContentPresenter VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd"        Property="Background" Value="#2D5A2D"/>
+                                                <Setter TargetName="Indicator" Property="Background" Value="White"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#2D5A2D"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Label}" FontSize="13"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Exit button -->
+                <Button Grid.Row="1"
+                        Content="Выход"
+                        Command="{Binding ExitCommand}"
+                        Foreground="White"
+                        FontSize="13"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        Padding="22,10"
+                        Cursor="Hand"
+                        Margin="0,0,0,16"/>
+            </Grid>
+
+            <!-- Page content -->
+            <ContentControl Grid.Column="1"
+                            Content="{Binding CurrentPage}"
+                            Background="White"/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,79 @@
+<UserControl x:Class="FootballClubIS.Views.PlayerMatchesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="MatchItemTemplate">
+            <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="12,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Home team -->
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,16,0">
+                        <Border Background="#E8E8E8" Width="48" Height="48" CornerRadius="4"
+                                HorizontalAlignment="Right" Margin="0,0,0,4">
+                            <TextBlock Text="🏟" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" FontSize="20"/>
+                        </Border>
+                        <TextBlock Text="{Binding HomeTeam}"
+                                   HorizontalAlignment="Right" FontSize="12"
+                                   FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="120"/>
+                    </StackPanel>
+
+                    <!-- Score + date -->
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding DateDisplay}"
+                                   HorizontalAlignment="Center" FontSize="11"
+                                   Foreground="#666" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding ScoreDisplay}"
+                                   HorizontalAlignment="Center"
+                                   FontSize="22" FontWeight="Bold"
+                                   Foreground="#1B5E20"/>
+                    </StackPanel>
+
+                    <!-- Away team -->
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Left" Margin="16,0,0,0">
+                        <Border Background="#E8E8E8" Width="48" Height="48" CornerRadius="4"
+                                HorizontalAlignment="Left" Margin="0,0,0,4">
+                            <TextBlock Text="🏟" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" FontSize="20"/>
+                        </Border>
+                        <TextBlock Text="{Binding AwayTeam}"
+                                   HorizontalAlignment="Left" FontSize="12"
+                                   FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="120"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <!-- Прошедшие -->
+            <Border Background="#4CAF50" Padding="16,8" Margin="0,0,0,0">
+                <TextBlock Text="Прошедшие" Foreground="White"
+                           FontSize="14" FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding PastMatches}"
+                          ItemTemplate="{StaticResource MatchItemTemplate}"/>
+
+            <!-- Предстоящие -->
+            <Border Background="#2E7D32" Padding="16,8" Margin="0,12,0,0">
+                <TextBlock Text="Предстоящие" Foreground="White"
+                           FontSize="14" FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding UpcomingMatches}"
+                          ItemTemplate="{StaticResource MatchItemTemplate}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,183 @@
+<Window x:Class="FootballClubIS.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:FootballClubIS.ViewModels"
+        Title="Локомотив Оскол — Вход"
+        Width="900" Height="550"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.DataContext>
+        <vm:LoginViewModel/>
+    </Window.DataContext>
+
+    <!-- Основной контейнер с тенью -->
+    <Border CornerRadius="16"
+            Background="{DynamicResource BackgroundBrush}"
+            Effect="{StaticResource WindowShadow}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="0.9*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ========== ЛЕВАЯ ЧАСТЬ: Форма входа ========== -->
+            <Grid Grid.Column="0" Margin="50,40,40,40">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Кнопки управления окном -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,20">
+                    <Button Style="{StaticResource WindowControlButton}"
+                            Command="{Binding CloseCommand}"
+                            Content="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                            Background="#E74C3C"/>
+                    <Button Style="{StaticResource WindowControlButton}"
+                            Command="{Binding MinimizeCommand}"
+                            Content="&#xE738;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                            Background="#F39C12" Margin="8,0,0,0"/>
+                </StackPanel>
+
+                <!-- Форма -->
+                <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                    <!-- Заголовок -->
+                    <TextBlock Text="Вход в систему"
+                               FontSize="28" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Информационная система управления клубом"
+                               FontSize="13"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,36"/>
+
+                    <!-- Email -->
+                    <TextBlock Text="Email" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,6"/>
+                    <TextBox x:Name="EmailBox"
+                             Style="{StaticResource InputTextBox}"
+                             Tag="example@lokooskol.ru"
+                             Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,20"/>
+
+                    <!-- Пароль -->
+                    <TextBlock Text="Пароль" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,6"/>
+                    <Grid Margin="0,0,0,12">
+                        <!-- Скрытый пароль (PasswordBox) -->
+                        <PasswordBox x:Name="PasswordBox"
+                                     Style="{StaticResource InputPasswordBox}"
+                                     Tag="Введите пароль"
+                                     PasswordChanged="PasswordBox_PasswordChanged"/>
+                        <!-- Открытый пароль (TextBox) — скрыт по умолчанию -->
+                        <TextBox x:Name="PasswordTextBox"
+                                 Style="{StaticResource InputTextBox}"
+                                 Tag="Введите пароль"
+                                 Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
+                                 Visibility="Collapsed"
+                                 TextChanged="PasswordTextBox_TextChanged"/>
+                        <!-- Кнопка показать/скрыть пароль -->
+                        <Button x:Name="TogglePasswordButton"
+                                Click="TogglePasswordVisibility_Click"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Margin="0,0,10,0"
+                                Cursor="Hand"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="4"
+                                Focusable="False">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                                        <TextBlock x:Name="EyeIcon"
+                                                   Text="&#xE7B3;"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="16"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="EyeIcon" Property="Foreground"
+                                                    Value="{DynamicResource PrimaryBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+
+                    <!-- Ошибка -->
+                    <TextBlock Text="{Binding ErrorMessage}"
+                               Foreground="{DynamicResource ErrorBrush}"
+                               FontSize="12" TextWrapping="Wrap"
+                               Margin="0,0,0,16"
+                               Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
+
+                    <!-- Кнопка Войти -->
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Content="{Binding LoginButtonText}"
+                            Command="{Binding LoginCommand}"
+                            IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"
+                            Height="46" FontSize="15"
+                            Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <!-- Переключатель темы -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal"
+                            HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                    <ToggleButton Style="{StaticResource ThemeToggleButton}"
+                                  IsChecked="{Binding IsDarkTheme}"/>
+                    <TextBlock Text="{Binding IsDarkTheme, Converter={StaticResource ThemeTextConverter}}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               FontSize="12" VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ========== ПРАВАЯ ЧАСТЬ: Логотип ========== -->
+            <Border Grid.Column="1"
+                    CornerRadius="0,16,16,0"
+                    Background="{DynamicResource PrimaryBrush}">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <!-- Логотип клуба -->
+                    <Image Source="/Assets/logo_club.png"
+                           Width="130" Height="130"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           Margin="0,0,0,24"/>
+
+                    <TextBlock Text="ЛОКОМОТИВ"
+                               FontSize="26" FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="ОСКОЛ"
+                               FontSize="26" FontWeight="Light"
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               Margin="0,-2,0,12"/>
+                    <Border Height="2" Width="60"
+                            Background="#80FFFFFF"
+                            Margin="0,0,0,12"/>
+                    <TextBlock Text="Информационная система"
+                               FontSize="12"
+                               Foreground="#B0FFFFFF"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="управления клубом"
+                               FontSize="12"
+                               Foreground="#B0FFFFFF"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
