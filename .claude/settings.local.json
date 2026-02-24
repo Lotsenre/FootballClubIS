@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(head:*)",
+      "Bash(cd \"C:\\\\Users\\\\Ernesto\\\\Desktop\\\\МАТВЕЕВ\\\\FootballClubIS\" && dotnet build 2>&1)",
+      "Bash(gh auth:*)",
+      "Bash(where gh:*)",
+      "Bash(winget install:*)",
+      "Bash(refreshenv:*)",
+      "Bash(export:*)",
+      "Bash(cd:*)"
+    ]
+  }
+}

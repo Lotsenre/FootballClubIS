@@ -1,0 +1,124 @@
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.exe
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.deps.json
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.runtimeconfig.json
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.pdb
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\BCrypt.Net-Next.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\HarfBuzzSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\LiveChartsCore.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\LiveChartsCore.SkiaSharpView.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\LiveChartsCore.SkiaSharpView.WPF.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\MaterialDesignColors.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\MaterialDesignThemes.Wpf.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\Microsoft.Xaml.Behaviors.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\Npgsql.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\OpenTK.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\GLWpfControl.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.HarfBuzz.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.Views.Desktop.Common.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.Views.WPF.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\osx\native\libHarfBuzzSharp.dylib
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-arm64\native\libHarfBuzzSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x64\native\libHarfBuzzSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x86\native\libHarfBuzzSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\osx\native\libSkiaSharp.dylib
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-arm64\native\libSkiaSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x64\native\libSkiaSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x86\native\libSkiaSharp.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.csproj.AssemblyReference.cache
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\Themes\DarkTheme.baml
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\Themes\LightTheme.baml
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\App.g.cs
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS_Content.g.cs
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS_MarkupCompile.cache
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS_MarkupCompile.lref
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\App.baml
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\Views\LoginWindow.baml
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.g.resources
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.AssemblyInfoInputs.cache
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.AssemblyInfo.cs
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.csproj.CoreCompileInputs.cache
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\Football.DD2EF0CA.Up2Date
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\refint\FootballClubIS.dll
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.pdb
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.genruntimeconfig.cache
+C:\Users\mihai\OneDrive\Рабочий стол\Курсовая работа\FootballClubIS\obj\Debug\net9.0-windows\ref\FootballClubIS.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.exe
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.deps.json
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.runtimeconfig.json
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\FootballClubIS.pdb
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\BCrypt.Net-Next.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\HarfBuzzSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\LiveChartsCore.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\LiveChartsCore.SkiaSharpView.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\LiveChartsCore.SkiaSharpView.WPF.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\MaterialDesignColors.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\MaterialDesignThemes.Wpf.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\Microsoft.Xaml.Behaviors.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\Npgsql.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\OpenTK.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\GLWpfControl.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.HarfBuzz.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.Views.Desktop.Common.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\SkiaSharp.Views.WPF.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\osx\native\libHarfBuzzSharp.dylib
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-arm64\native\libHarfBuzzSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x64\native\libHarfBuzzSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x86\native\libHarfBuzzSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\osx\native\libSkiaSharp.dylib
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-arm64\native\libSkiaSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x64\native\libSkiaSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\bin\Debug\net9.0-windows\runtimes\win-x86\native\libSkiaSharp.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.csproj.AssemblyReference.cache
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Themes\DarkTheme.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Themes\LightTheme.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\App.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS_Content.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS_MarkupCompile.cache
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS_MarkupCompile.lref
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\App.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\LoginWindow.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.g.resources
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.AssemblyInfoInputs.cache
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.AssemblyInfo.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.csproj.CoreCompileInputs.cache
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Football.DD2EF0CA.Up2Date
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\refint\FootballClubIS.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.pdb
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\FootballClubIS.genruntimeconfig.cache
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\ref\FootballClubIS.dll
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachContractPage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachMatchesPage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachPlayersPage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachProfilePage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachTrainingsPage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerContractPage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerMatchesPage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerTrainingsPage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachContractPage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachMatchesPage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachPlayersPage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachProfilePage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\CoachTrainingsPage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\MainWindow.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerContractPage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerMatchesPage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerTrainingsPage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerProfilePage.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerProfilePage.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\MainWindow.baml
