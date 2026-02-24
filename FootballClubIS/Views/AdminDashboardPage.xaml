@@ -1,0 +1,58 @@
+<UserControl x:Class="FootballClubIS.Views.AdminDashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White">
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding IsLoading, Converter={StaticResource InverseBoolToVisibility}}">
+            <StackPanel Margin="16,12">
+
+                <TextBlock Text="Обзор системы" FontSize="18" FontWeight="Bold"
+                           Foreground="#1B5E20" Margin="0,0,0,12"/>
+
+                <!-- Metric cards -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <Border Background="#E8F5E9" BorderBrush="#A5D6A7" BorderThickness="1"
+                            CornerRadius="8" Padding="16,12" Margin="0,0,12,0" MinWidth="150">
+                        <StackPanel>
+                            <TextBlock Text="Пользователей" FontSize="12" Foreground="#555"/>
+                            <TextBlock Text="{Binding TotalUsers}" FontSize="28" FontWeight="Bold"
+                                       Foreground="#1B5E20"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#FFEBEE" BorderBrush="#EF9A9A" BorderThickness="1"
+                            CornerRadius="8" Padding="16,12" MinWidth="150">
+                        <StackPanel>
+                            <TextBlock Text="Заблокировано" FontSize="12" Foreground="#555"/>
+                            <TextBlock Text="{Binding BlockedAccounts}" FontSize="28" FontWeight="Bold"
+                                       Foreground="#C62828"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Recent logins -->
+                <Border BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="6" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="Последние входы в систему"
+                                   FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <ItemsControl ItemsSource="{Binding RecentEvents}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" FontSize="12"
+                                               Margin="0,2" Foreground="#333"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Background="#80FFFFFF"
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="Загрузка..." HorizontalAlignment="Center"
+                       VerticalAlignment="Center" FontSize="16"/>
+        </Border>
+    </Grid>
+</UserControl>

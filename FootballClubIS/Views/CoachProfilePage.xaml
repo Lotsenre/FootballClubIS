@@ -9,59 +9,100 @@
             <StackPanel Margin="16,12">
 
                 <!-- Coach info card -->
-                <Border CornerRadius="6" BorderBrush="#C8E6C9" BorderThickness="1"
-                        ClipToBounds="True" Margin="0,0,0,12">
-                    <StackPanel>
-                        <!-- Card header -->
-                        <Border Background="#4CAF50" Padding="12,8">
-                            <TextBlock Text="{Binding Coach.FullName}"
-                                       FontSize="14" FontWeight="Bold"
-                                       Foreground="White"
-                                       HorizontalAlignment="Center"/>
-                        </Border>
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                        <!-- Info columns -->
-                        <Grid Margin="12,8,12,8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
-                            <!-- Left -->
-                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                                <TextBlock Text="{Binding Coach.AgeDisplay}"
-                                           FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
-                                <TextBlock FontSize="12" Margin="0,2" TextWrapping="Wrap">
-                                    <Run Text="Место рождения: "/>
-                                    <Run Text="{Binding Coach.PlaceOfBirth}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="12" Margin="0,2">
-                                    <Run Text="Национальность: "/>
-                                    <Run Text="{Binding Coach.Nationality}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="12" Margin="0,2">
-                                    <Run Text="Рост: 2,00 м"/>
-                                </TextBlock>
-                                <TextBlock Text="{Binding Coach.LicenseDisplay}"
-                                           FontSize="12" Margin="0,2"/>
-                                <TextBlock Text="{Binding Coach.AgentDisplay}"
-                                           FontSize="12" Margin="0,2"/>
-                                <TextBlock Text="{Binding Coach.JoinDateDisplay}"
-                                           FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
-                                <TextBlock Text="{Binding Coach.ContractEndDisplay}"
-                                           FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
-                            </StackPanel>
-
-                            <!-- Right: achievements -->
-                            <StackPanel Grid.Column="1">
-                                <TextBlock Text="Достижения"
-                                           FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                <TextBlock Text="{Binding Coach.Achievements}"
-                                           FontSize="12" TextWrapping="Wrap"/>
-                            </StackPanel>
+                    <!-- Photo + role -->
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <Grid Width="120" Height="140" HorizontalAlignment="Left">
+                            <Border Background="#E0E0E0" CornerRadius="4">
+                                <TextBlock Text="[Фото]"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="#999" FontSize="12"/>
+                            </Border>
+                            <Image Source="{Binding Coach.PhotoPath}" Stretch="UniformToFill">
+                                <Image.Clip>
+                                    <RectangleGeometry Rect="0,0,120,140" RadiusX="4" RadiusY="4"/>
+                                </Image.Clip>
+                            </Image>
                         </Grid>
+                        <TextBlock Text="{Binding Coach.RoleDisplay}"
+                                   FontSize="12" FontWeight="Bold"
+                                   Foreground="#2E7D32"
+                                   Margin="0,8,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
-                </Border>
+
+                    <!-- Info card -->
+                    <Border Grid.Column="1"
+                            CornerRadius="6" BorderBrush="#C8E6C9" BorderThickness="1"
+                            ClipToBounds="True">
+                        <StackPanel>
+                            <!-- Card header -->
+                            <Border Background="#5C9A63" Padding="12,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Image Grid.Column="0"
+                                           Source="{Binding Coach.ClubLogoPath}"
+                                           Width="32" Height="32"
+                                           Margin="0,0,8,0"
+                                           Stretch="Uniform"
+                                           VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Coach.FullName}"
+                                               FontSize="14" FontWeight="Bold"
+                                               Foreground="White"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- Info columns -->
+                            <Grid Margin="12,8,12,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left -->
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding Coach.AgeDisplay}"
+                                               FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
+                                    <TextBlock FontSize="12" Margin="0,2" TextWrapping="Wrap">
+                                        <Run Text="Место рождения: "/>
+                                        <Run Text="{Binding Coach.PlaceOfBirth}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Margin="0,2">
+                                        <Run Text="Национальность: "/>
+                                        <Run Text="{Binding Coach.Nationality}"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Coach.LicenseDisplay}"
+                                               FontSize="12" Margin="0,2"/>
+                                    <TextBlock Text="{Binding Coach.AgentDisplay}"
+                                               FontSize="12" Margin="0,2"/>
+                                    <TextBlock Text="{Binding Coach.JoinDateDisplay}"
+                                               FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Coach.ContractEndDisplay}"
+                                               FontSize="12" Margin="0,2" TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <!-- Right: achievements -->
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Достижения"
+                                               FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding Coach.Achievements}"
+                                               FontSize="12" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
 
                 <!-- Statistics -->
                 <Border Background="#F9FBE7" BorderBrush="#C5E1A5" BorderThickness="1"
@@ -106,7 +147,7 @@
                             <!-- Win% -->
                             <StackPanel Margin="8,0">
                                 <Grid Width="80" Height="80">
-                                    <Ellipse Width="80" Height="80" Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                    <Ellipse Width="80" Height="80" Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                     <Ellipse Width="80" Height="80" Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
                                              StrokeDashArray="{Binding Coach.WinPercent, Converter={StaticResource PercentToStrokeDash}}"
                                              RenderTransformOrigin="0.5,0.5">
@@ -128,7 +169,7 @@
                             <!-- Draw% -->
                             <StackPanel Margin="8,0">
                                 <Grid Width="80" Height="80">
-                                    <Ellipse Width="80" Height="80" Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                    <Ellipse Width="80" Height="80" Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                     <Ellipse Width="80" Height="80" Stroke="#FFC107" StrokeThickness="8" Fill="Transparent"
                                              StrokeDashArray="{Binding Coach.DrawPercent, Converter={StaticResource PercentToStrokeDash}}"
                                              RenderTransformOrigin="0.5,0.5">
@@ -150,7 +191,7 @@
                             <!-- Loss% -->
                             <StackPanel Margin="8,0">
                                 <Grid Width="80" Height="80">
-                                    <Ellipse Width="80" Height="80" Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                    <Ellipse Width="80" Height="80" Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                     <Ellipse Width="80" Height="80" Stroke="#F44336" StrokeThickness="8" Fill="Transparent"
                                              StrokeDashArray="{Binding Coach.LossPercent, Converter={StaticResource PercentToStrokeDash}}"
                                              RenderTransformOrigin="0.5,0.5">

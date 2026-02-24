@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 using FootballClubIS.Models;
 using FootballClubIS.ViewModels;
 
@@ -9,7 +10,22 @@ namespace FootballClubIS.Views
         public MainWindow(User user)
         {
             InitializeComponent();
-            DataContext = new MainViewModel(user);
+            var vm = new MainViewModel(user);
+            DataContext = vm;
+            vm.LogoutRequested += OnLogoutRequested;
+        }
+
+        private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ButtonState == MouseButtonState.Pressed)
+                DragMove();
+        }
+
+        private void OnLogoutRequested()
+        {
+            var login = new LoginWindow();
+            login.Show();
+            Close();
         }
     }
 }

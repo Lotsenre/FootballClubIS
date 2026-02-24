@@ -6,6 +6,7 @@ using System.Windows.Input;
 using FootballClubIS.Helpers;
 using FootballClubIS.Models;
 using FootballClubIS.Services;
+using FootballClubIS.Views;
 
 namespace FootballClubIS.ViewModels
 {
@@ -46,6 +47,7 @@ namespace FootballClubIS.ViewModels
 
         public ICommand PrevMonthCommand { get; }
         public ICommand NextMonthCommand { get; }
+        public ICommand DayClickCommand  { get; }
 
         public CoachTrainingsViewModel()
         {
@@ -54,6 +56,20 @@ namespace FootballClubIS.ViewModels
             _currentMonth = now.Month;
             PrevMonthCommand = new RelayCommand(async _ => await ChangeMonthAsync(-1));
             NextMonthCommand = new RelayCommand(async _ => await ChangeMonthAsync(+1));
+            DayClickCommand  = new RelayCommand(async p => await OnDayClickAsync(p));
+        }
+
+        private async Task OnDayClickAsync(object? parameter)
+        {
+            if (parameter is not DateTime date) return;
+            if (date.Month != _currentMonth) return;
+
+            var dlg = new AddTrainingDialog(date);
+            if (dlg.ShowDialog() == true)
+            {
+                await CoachDataService.AddTrainingAsync(_coachId, dlg.Date, dlg.Type, dlg.TimeOfDay);
+                await RefreshAsync();
+            }
         }
 
         public async Task LoadAsync(int coachId)

@@ -2,13 +2,13 @@ namespace FootballClubIS.Models
 {
     public class PlayerListItem
     {
-        public int PlayerId { get; set; }
-        public int? ShirtNumber { get; set; }
-        public string FullName { get; set; } = "";
-        public string? PositionCode { get; set; }
+        public int     PlayerId      { get; set; }
+        public int?    UserId        { get; set; }
+        public int?    ShirtNumber   { get; set; }
+        public string  FullName      { get; set; } = "";
+        public string? PositionCode  { get; set; }
         public string? PositionGroup { get; set; }
-
-        public string DisplayText =>
-            $"{ShirtNumber?.ToString() ?? "-"} {FullName} {PositionCode}";
+        public string? PhotoPath     { get; set; }
+        public string? Nationality   { get; set; }
     }
 }

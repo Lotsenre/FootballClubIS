@@ -38,11 +38,14 @@ SELECT
     pcc.secondary_position,
     pcc.join_date,
     pcc.contract_end_date,
-    pcc.salary
+    pcc.salary,
+    cl.name      AS club_name,
+    cl.logo_path AS club_logo_path
 FROM players pl
 JOIN persons per ON per.id = pl.person_id
 LEFT JOIN agents a ON a.id = per.agent_id
 LEFT JOIN player_current_contract pcc ON pcc.player_id = pl.id
+LEFT JOIN clubs cl ON cl.id = pcc.club_id
 WHERE pl.user_id = @userId";
 
             await using (var cmd = new NpgsqlCommand(sql, conn))
@@ -72,7 +75,9 @@ WHERE pl.user_id = @userId";
                         SecondaryPosition = reader.IsDBNull(reader.GetOrdinal("secondary_position")) ? null : reader.GetString(reader.GetOrdinal("secondary_position")),
                         JoinDate       = reader.IsDBNull(reader.GetOrdinal("join_date"))     ? null : reader.GetDateTime(reader.GetOrdinal("join_date")),
                         ContractEndDate= reader.IsDBNull(reader.GetOrdinal("contract_end_date")) ? null : reader.GetDateTime(reader.GetOrdinal("contract_end_date")),
-                        Salary         = reader.IsDBNull(reader.GetOrdinal("salary"))        ? null : reader.GetDecimal(reader.GetOrdinal("salary"))
+                        Salary         = reader.IsDBNull(reader.GetOrdinal("salary"))        ? null : reader.GetDecimal(reader.GetOrdinal("salary")),
+                        ClubName       = reader.IsDBNull(reader.GetOrdinal("club_name"))     ? null : reader.GetString(reader.GetOrdinal("club_name")),
+                        ClubLogoPath   = reader.IsDBNull(reader.GetOrdinal("club_logo_path"))? null : reader.GetString(reader.GetOrdinal("club_logo_path"))
                     };
                 }
             }
@@ -144,6 +149,134 @@ ORDER BY valuation_date ASC";
             return info;
         }
 
+        /// <summary>Loads full player profile by player id (pl.id).</summary>
+        public static async Task<PlayerInfo?> GetPlayerInfoByPlayerIdAsync(int playerId)
+        {
+            await using var conn = DatabaseService.GetConnection();
+            await conn.OpenAsync();
+
+            PlayerInfo? info = null;
+
+            const string sql = @"
+SELECT
+    pl.id            AS player_id,
+    pl.person_id,
+    pl.user_id,
+    pl.height_cm,
+    pl.dominant_foot::text,
+    per.first_name,
+    per.last_name,
+    per.middle_name,
+    per.birth_date,
+    per.place_of_birth,
+    per.nationality,
+    per.photo_path,
+    per.achievements,
+    a.contact_person AS agent_name,
+    pcc.shirt_number,
+    pcc.main_position,
+    pcc.secondary_position,
+    pcc.join_date,
+    pcc.contract_end_date,
+    pcc.salary,
+    cl.name      AS club_name,
+    cl.logo_path AS club_logo_path
+FROM players pl
+JOIN persons per ON per.id = pl.person_id
+LEFT JOIN agents a ON a.id = per.agent_id
+LEFT JOIN player_current_contract pcc ON pcc.player_id = pl.id
+LEFT JOIN clubs cl ON cl.id = pcc.club_id
+WHERE pl.id = @pid";
+
+            await using (var cmd = new NpgsqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("pid", playerId);
+                await using var reader = await cmd.ExecuteReaderAsync();
+                if (await reader.ReadAsync())
+                {
+                    info = new PlayerInfo
+                    {
+                        PlayerId          = reader.GetInt32(reader.GetOrdinal("player_id")),
+                        PersonId          = reader.GetInt32(reader.GetOrdinal("person_id")),
+                        UserId            = reader.IsDBNull(reader.GetOrdinal("user_id"))          ? null : reader.GetInt32(reader.GetOrdinal("user_id")),
+                        HeightCm          = reader.IsDBNull(reader.GetOrdinal("height_cm"))        ? null : reader.GetInt32(reader.GetOrdinal("height_cm")),
+                        DominantFoot      = reader.IsDBNull(reader.GetOrdinal("dominant_foot"))    ? null : reader.GetString(reader.GetOrdinal("dominant_foot")),
+                        FirstName         = reader.GetString(reader.GetOrdinal("first_name")),
+                        LastName          = reader.GetString(reader.GetOrdinal("last_name")),
+                        MiddleName        = reader.IsDBNull(reader.GetOrdinal("middle_name"))      ? null : reader.GetString(reader.GetOrdinal("middle_name")),
+                        BirthDate         = reader.IsDBNull(reader.GetOrdinal("birth_date"))       ? null : reader.GetDateTime(reader.GetOrdinal("birth_date")),
+                        PlaceOfBirth      = reader.IsDBNull(reader.GetOrdinal("place_of_birth"))   ? null : reader.GetString(reader.GetOrdinal("place_of_birth")),
+                        Nationality       = reader.IsDBNull(reader.GetOrdinal("nationality"))      ? null : reader.GetString(reader.GetOrdinal("nationality")),
+                        PhotoPath         = reader.IsDBNull(reader.GetOrdinal("photo_path"))       ? null : reader.GetString(reader.GetOrdinal("photo_path")),
+                        Achievements      = reader.IsDBNull(reader.GetOrdinal("achievements"))     ? null : reader.GetString(reader.GetOrdinal("achievements")),
+                        AgentName         = reader.IsDBNull(reader.GetOrdinal("agent_name"))       ? null : reader.GetString(reader.GetOrdinal("agent_name")),
+                        ShirtNumber       = reader.IsDBNull(reader.GetOrdinal("shirt_number"))     ? null : reader.GetInt32(reader.GetOrdinal("shirt_number")),
+                        MainPosition      = reader.IsDBNull(reader.GetOrdinal("main_position"))    ? null : reader.GetString(reader.GetOrdinal("main_position")),
+                        SecondaryPosition = reader.IsDBNull(reader.GetOrdinal("secondary_position")) ? null : reader.GetString(reader.GetOrdinal("secondary_position")),
+                        JoinDate          = reader.IsDBNull(reader.GetOrdinal("join_date"))        ? null : reader.GetDateTime(reader.GetOrdinal("join_date")),
+                        ContractEndDate   = reader.IsDBNull(reader.GetOrdinal("contract_end_date")) ? null : reader.GetDateTime(reader.GetOrdinal("contract_end_date")),
+                        Salary            = reader.IsDBNull(reader.GetOrdinal("salary"))           ? null : reader.GetDecimal(reader.GetOrdinal("salary")),
+                        ClubName          = reader.IsDBNull(reader.GetOrdinal("club_name"))        ? null : reader.GetString(reader.GetOrdinal("club_name")),
+                        ClubLogoPath      = reader.IsDBNull(reader.GetOrdinal("club_logo_path"))   ? null : reader.GetString(reader.GetOrdinal("club_logo_path"))
+                    };
+                }
+            }
+
+            if (info == null) return null;
+
+            const string statsSql = @"
+SELECT
+    COALESCE(SUM(s.matches_played), 0) AS total_matches,
+    COALESCE(SUM(s.total_minutes),  0) AS total_minutes,
+    COALESCE(SUM(s.goals),          0) AS total_goals,
+    COALESCE(SUM(s.assists),        0) AS total_assists,
+    COALESCE(SUM(s.yellow_cards),   0) AS yellow_cards,
+    COALESCE(SUM(s.red_cards),      0) AS red_cards
+FROM season_player_summary s
+WHERE s.player_id = @pid2";
+
+            await using (var cmd = new NpgsqlCommand(statsSql, conn))
+            {
+                cmd.Parameters.AddWithValue("pid2", info.PlayerId);
+                await using var r = await cmd.ExecuteReaderAsync();
+                if (await r.ReadAsync())
+                {
+                    info.MatchesPlayed = Convert.ToInt32(r.GetValue(0));
+                    info.TotalMinutes  = Convert.ToDouble(r.GetValue(1));
+                    info.Goals         = Convert.ToInt32(r.GetValue(2));
+                    info.Assists       = Convert.ToInt32(r.GetValue(3));
+                    info.YellowCards   = Convert.ToInt32(r.GetValue(4));
+                    info.RedCards      = Convert.ToInt32(r.GetValue(5));
+                }
+            }
+
+            const string startSql = @"SELECT COUNT(*) FROM match_lineups WHERE player_id = @pid3 AND is_starting = TRUE";
+            await using (var cmd = new NpgsqlCommand(startSql, conn))
+            {
+                cmd.Parameters.AddWithValue("pid3", info.PlayerId);
+                var scalar = await cmd.ExecuteScalarAsync();
+                info.Starts = scalar == null ? 0 : Convert.ToInt32(scalar);
+            }
+
+            const string mvSql = @"
+SELECT value_eur, valuation_date
+FROM player_market_values
+WHERE player_id = @pid4
+ORDER BY valuation_date ASC";
+            await using (var cmd = new NpgsqlCommand(mvSql, conn))
+            {
+                cmd.Parameters.AddWithValue("pid4", info.PlayerId);
+                await using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    info.MarketValueHistory.Add((r.GetDateTime(1), r.GetDecimal(0)));
+            }
+
+            if (info.MarketValueHistory.Count > 0)
+                info.MarketValue = info.MarketValueHistory[^1].Value;
+
+            return info;
+        }
+
         public static async Task<List<MatchInfo>> GetPlayerMatchesAsync(int playerId)
         {
             var result = new List<MatchInfo>();
@@ -153,16 +286,19 @@ ORDER BY valuation_date ASC";
             const string sql = @"
 SELECT
     m.id,
+    m.home_club_id, m.away_club_id,
     ch.name  AS home_team, ch.logo_path AS home_logo,
     ca.name  AS away_team, ca.logo_path AS away_logo,
     m.match_date,
     m.status::text,
     m.home_score,
-    m.away_score
+    m.away_score,
+    comp.name AS competition_name
 FROM match_lineups ml
 JOIN matches m ON m.id = ml.match_id
 JOIN clubs ch ON ch.id = m.home_club_id
 JOIN clubs ca ON ca.id = m.away_club_id
+LEFT JOIN competitions comp ON comp.id = m.competition_id
 WHERE ml.player_id = @pid
 ORDER BY m.match_date DESC";
 
@@ -173,15 +309,18 @@ ORDER BY m.match_date DESC";
             {
                 result.Add(new MatchInfo
                 {
-                    Id         = reader.GetInt32(0),
-                    HomeTeam   = reader.GetString(1),
-                    HomeLogo   = reader.IsDBNull(2) ? null : reader.GetString(2),
-                    AwayTeam   = reader.GetString(3),
-                    AwayLogo   = reader.IsDBNull(4) ? null : reader.GetString(4),
-                    MatchDate  = reader.GetDateTime(5),
-                    Status     = reader.GetString(6),
-                    HomeScore  = reader.IsDBNull(7) ? null : reader.GetInt32(7),
-                    AwayScore  = reader.IsDBNull(8) ? null : reader.GetInt32(8)
+                    Id          = reader.GetInt32(0),
+                    HomeClubId  = reader.GetInt32(1),
+                    AwayClubId  = reader.GetInt32(2),
+                    HomeTeam    = reader.GetString(3),
+                    HomeLogo    = reader.IsDBNull(4) ? null : reader.GetString(4),
+                    AwayTeam    = reader.GetString(5),
+                    AwayLogo    = reader.IsDBNull(6) ? null : reader.GetString(6),
+                    MatchDate   = reader.GetDateTime(7),
+                    Status      = reader.GetString(8),
+                    HomeScore   = reader.IsDBNull(9)  ? null : reader.GetInt32(9),
+                    AwayScore   = reader.IsDBNull(10) ? null : reader.GetInt32(10),
+                    Competition = reader.IsDBNull(11) ? null : reader.GetString(11)
                 });
             }
             return result;

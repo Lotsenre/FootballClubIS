@@ -133,16 +133,6 @@
                             Margin="0,4,0,0"/>
                 </StackPanel>
 
-                <!-- Переключатель темы -->
-                <StackPanel Grid.Row="2" Orientation="Horizontal"
-                            HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                    <ToggleButton Style="{StaticResource ThemeToggleButton}"
-                                  IsChecked="{Binding IsDarkTheme}"/>
-                    <TextBlock Text="{Binding IsDarkTheme, Converter={StaticResource ThemeTextConverter}}"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               FontSize="12" VerticalAlignment="Center"
-                               Margin="10,0,0,0"/>
-                </StackPanel>
             </Grid>
 
             <!-- ========== ПРАВАЯ ЧАСТЬ: Логотип ========== -->

@@ -7,48 +7,78 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto"
                       Visibility="{Binding IsLoading, Converter={StaticResource InverseBoolToVisibility}}">
             <StackPanel Margin="16,12">
-                <ItemsControl ItemsSource="{Binding Players}">
-                    <ItemsControl.ItemTemplate>
+                <ListBox ItemsSource="{Binding Players}"
+                         SelectedItem="{Binding SelectedPlayer, Mode=TwoWay}"
+                         BorderThickness="0" Background="Transparent">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
                         <DataTemplate>
                             <Border BorderBrush="#E8F5E9" BorderThickness="0,0,0,1" Padding="8,6">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="36"/>  <!-- photo -->
+                                        <ColumnDefinition Width="30"/>  <!-- number -->
+                                        <ColumnDefinition Width="*"/>   <!-- name -->
+                                        <ColumnDefinition Width="28"/>  <!-- flag -->
+                                        <ColumnDefinition Width="40"/>  <!-- position -->
+                                        <ColumnDefinition Width="20"/>  <!-- arrow -->
                                     </Grid.ColumnDefinitions>
 
+                                    <!-- Thumbnail photo -->
+                                    <Grid Grid.Column="0" Width="30" Height="36" Margin="0,0,6,0">
+                                        <Border Background="#E0E0E0" CornerRadius="3"/>
+                                        <Image Source="{Binding PhotoPath}" Stretch="UniformToFill">
+                                            <Image.Clip>
+                                                <RectangleGeometry Rect="0,0,30,36" RadiusX="3" RadiusY="3"/>
+                                            </Image.Clip>
+                                        </Image>
+                                    </Grid>
+
                                     <!-- Number -->
-                                    <TextBlock Grid.Column="0"
+                                    <TextBlock Grid.Column="1"
                                                Text="{Binding ShirtNumber}"
                                                FontSize="13" FontWeight="Bold"
                                                Foreground="#2E7D32"
-                                               Width="30" VerticalAlignment="Center"/>
+                                               VerticalAlignment="Center"/>
 
                                     <!-- Name -->
-                                    <TextBlock Grid.Column="1"
+                                    <TextBlock Grid.Column="2"
                                                Text="{Binding FullName}"
                                                FontSize="13" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis"/>
+                                               TextTrimming="CharacterEllipsis"
+                                               Margin="4,0"/>
+
+                                    <!-- Nationality flag -->
+                                    <TextBlock Grid.Column="3"
+                                               Text="{Binding Nationality, Converter={StaticResource NationalityToFlag}}"
+                                               FontSize="16" VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               Margin="2,0"/>
 
                                     <!-- Position code -->
-                                    <TextBlock Grid.Column="2"
+                                    <TextBlock Grid.Column="4"
                                                Text="{Binding PositionCode}"
                                                FontSize="12" Foreground="#555"
                                                VerticalAlignment="Center"
-                                               Margin="8,0"/>
+                                               HorizontalAlignment="Center"
+                                               Margin="4,0"/>
 
                                     <!-- Arrow -->
-                                    <TextBlock Grid.Column="3"
+                                    <TextBlock Grid.Column="5"
                                                Text="►"
-                                               FontSize="12" Foreground="#4CAF50"
+                                               FontSize="11" Foreground="#4CAF50"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                    </ListBox.ItemTemplate>
+                </ListBox>
             </StackPanel>
         </ScrollViewer>
 

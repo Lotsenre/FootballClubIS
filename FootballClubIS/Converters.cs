@@ -112,6 +112,52 @@ namespace FootballClubIS
         }
     }
 
+    /// <summary>Converts nationality string to a country flag emoji.</summary>
+    public class NationalityToFlagConverter : IValueConverter
+    {
+        private static readonly System.Collections.Generic.Dictionary<string, string> _codes
+            = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Россия"]       = "RU", ["Russia"]      = "RU",
+            ["Бразилия"]     = "BR", ["Brazil"]      = "BR",
+            ["Аргентина"]    = "AR", ["Argentina"]   = "AR",
+            ["Германия"]     = "DE", ["Germany"]     = "DE",
+            ["Франция"]      = "FR", ["France"]      = "FR",
+            ["Испания"]      = "ES", ["Spain"]       = "ES",
+            ["Португалия"]   = "PT", ["Portugal"]    = "PT",
+            ["Украина"]      = "UA", ["Ukraine"]     = "UA",
+            ["Беларусь"]     = "BY", ["Belarus"]     = "BY",
+            ["Казахстан"]    = "KZ", ["Kazakhstan"]  = "KZ",
+            ["Нигерия"]      = "NG", ["Nigeria"]     = "NG",
+            ["Камерун"]      = "CM", ["Cameroon"]    = "CM",
+            ["Хорватия"]     = "HR", ["Croatia"]     = "HR",
+            ["Сербия"]       = "RS", ["Serbia"]      = "RS",
+            ["Польша"]       = "PL", ["Poland"]      = "PL",
+            ["Италия"]       = "IT", ["Italy"]       = "IT",
+            ["Нидерланды"]   = "NL", ["Netherlands"] = "NL",
+            ["Бельгия"]      = "BE", ["Belgium"]     = "BE",
+            ["Англия"]       = "GB", ["England"]     = "GB",
+            ["Грузия"]       = "GE", ["Georgia"]     = "GE",
+            ["Армения"]      = "AM", ["Armenia"]     = "AM",
+            ["Узбекистан"]   = "UZ", ["Uzbekistan"]  = "UZ",
+        };
+
+        private static string FlagFromCode(string twoLetter)
+            => char.ConvertFromUtf32(0x1F1E6 + (char.ToUpper(twoLetter[0]) - 'A'))
+             + char.ConvertFromUtf32(0x1F1E6 + (char.ToUpper(twoLetter[1]) - 'A'));
+
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is not string nat || string.IsNullOrWhiteSpace(nat)) return "";
+            if (_codes.TryGetValue(nat.Trim(), out var code)) return FlagFromCode(code);
+            if (nat.Length == 2) return FlagFromCode(nat);
+            return nat.Length > 3 ? nat[..3] : nat;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            => throw new NotSupportedException();
+    }
+
     /// <summary>
     /// Конвертирует bool (IsDarkTheme) в текст: true → "Тёмная тема", false → "Светлая тема".
     /// </summary>

@@ -19,15 +19,19 @@
 
                     <!-- Photo + market value -->
                     <StackPanel Grid.Column="0" Margin="0,0,12,0">
-                        <Border Background="#E0E0E0"
-                                Width="120" Height="140"
-                                CornerRadius="4"
-                                HorizontalAlignment="Left">
-                            <TextBlock Text="[Фото]"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       Foreground="#999" FontSize="12"/>
-                        </Border>
+                        <Grid Width="120" Height="140" HorizontalAlignment="Left">
+                            <Border Background="#E0E0E0" CornerRadius="4">
+                                <TextBlock Text="[Фото]"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="#999" FontSize="12"/>
+                            </Border>
+                            <Image Source="{Binding Player.PhotoPath}" Stretch="UniformToFill">
+                                <Image.Clip>
+                                    <RectangleGeometry Rect="0,0,120,140" RadiusX="4" RadiusY="4"/>
+                                </Image.Clip>
+                            </Image>
+                        </Grid>
                         <TextBlock Text="{Binding Player.MarketValueDisplay}"
                                    FontSize="13" FontWeight="Bold"
                                    Foreground="#2E7D32"
@@ -42,17 +46,31 @@
                             ClipToBounds="True">
                         <StackPanel>
                             <!-- Card header -->
-                            <Border Background="#4CAF50" Padding="12,8">
-                                <TextBlock FontSize="14" FontWeight="Bold"
-                                           Foreground="White"
-                                           HorizontalAlignment="Center">
-                                    <TextBlock.Text>
-                                        <MultiBinding StringFormat="{}{0} ({1})">
-                                            <Binding Path="Player.FullName"/>
-                                            <Binding Path="Player.MainPosition"/>
-                                        </MultiBinding>
-                                    </TextBlock.Text>
-                                </TextBlock>
+                            <Border Background="#5C9A63" Padding="12,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Image Grid.Column="0"
+                                           Source="{Binding Player.ClubLogoPath}"
+                                           Width="32" Height="32"
+                                           Margin="0,0,8,0"
+                                           Stretch="Uniform"
+                                           VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1"
+                                               FontSize="14" FontWeight="Bold"
+                                               Foreground="White"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} ({1})">
+                                                <Binding Path="Player.FullName"/>
+                                                <Binding Path="Player.MainPosition"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
                             </Border>
 
                             <!-- Two columns of info -->
@@ -168,7 +186,7 @@
                                 <StackPanel Margin="8,0" HorizontalAlignment="Center">
                                     <Grid Width="80" Height="80">
                                         <Ellipse Width="80" Height="80"
-                                                 Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                                 Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                         <Ellipse Width="80" Height="80"
                                                  Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
                                                  StrokeDashArray="{Binding Player.StartPercentage, Converter={StaticResource PercentToStrokeDash}}"
@@ -198,7 +216,7 @@
                                 <StackPanel Margin="8,0" HorizontalAlignment="Center">
                                     <Grid Width="80" Height="80">
                                         <Ellipse Width="80" Height="80"
-                                                 Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                                 Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                         <Ellipse Width="80" Height="80"
                                                  Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
                                                  StrokeDashArray="{Binding Player.AvgMinutesPercent, Converter={StaticResource PercentToStrokeDash}}"
@@ -227,7 +245,7 @@
                                 <StackPanel Margin="8,0" HorizontalAlignment="Center">
                                     <Grid Width="80" Height="80">
                                         <Ellipse Width="80" Height="80"
-                                                 Stroke="#E0E0E0" StrokeThickness="8" Fill="Transparent"/>
+                                                 Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                         <Ellipse Width="80" Height="80"
                                                  Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
                                                  StrokeDashArray="{Binding Player.AssistRatePercent, Converter={StaticResource PercentToStrokeDash}}"

@@ -42,12 +42,20 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="#C8E6C9" BorderThickness="0.5" MinHeight="70" Background="White">
+                        <Border BorderBrush="#C8E6C9" BorderThickness="0.5" MinHeight="70" Background="White"
+                                Cursor="Hand">
+                            <Border.InputBindings>
+                                <MouseBinding MouseAction="LeftClick"
+                                              Command="{Binding DataContext.DayClickCommand,
+                                                        RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                              CommandParameter="{Binding Date}"/>
+                            </Border.InputBindings>
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsCurrentMonth}" Value="False">
                                             <Setter Property="Background" Value="#F5F5F5"/>
+                                            <Setter Property="Cursor" Value="Arrow"/>
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>

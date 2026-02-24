@@ -18,6 +18,7 @@
             <local:PercentToStrokeDashConverter x:Key="PercentToStrokeDash"/>
             <local:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
             <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility"/>
+            <local:NationalityToFlagConverter x:Key="NationalityToFlag"/>
 
             <!-- ==================== ТЕНЬ ОКНА ==================== -->
             <DropShadowEffect x:Key="WindowShadow"

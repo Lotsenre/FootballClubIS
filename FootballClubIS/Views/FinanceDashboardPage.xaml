@@ -1,0 +1,65 @@
+<UserControl x:Class="FootballClubIS.Views.FinanceDashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="White">
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding IsLoading, Converter={StaticResource InverseBoolToVisibility}}">
+            <StackPanel Margin="16,12">
+
+                <TextBlock Text="Финансовый мониторинг" FontSize="18" FontWeight="Bold"
+                           Foreground="#1B5E20" Margin="0,0,0,12"/>
+
+                <!-- Summary cards -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <!-- Balance -->
+                    <Border Background="#E8F5E9" BorderBrush="#A5D6A7" BorderThickness="1"
+                            CornerRadius="8" Padding="16,12" Margin="0,0,12,0" MinWidth="160">
+                        <StackPanel>
+                            <TextBlock Text="Баланс" FontSize="12" Foreground="#555"/>
+                            <TextBlock Text="{Binding BalanceDisplay}" FontSize="20" FontWeight="Bold"
+                                       Foreground="#1B5E20"/>
+                        </StackPanel>
+                    </Border>
+                    <!-- Payroll -->
+                    <Border Background="#FFF8E1" BorderBrush="#FFE082" BorderThickness="1"
+                            CornerRadius="8" Padding="16,12" Margin="0,0,12,0" MinWidth="160">
+                        <StackPanel>
+                            <TextBlock Text="ФОТ в месяц" FontSize="12" Foreground="#555"/>
+                            <TextBlock Text="{Binding PayrollDisplay}" FontSize="20" FontWeight="Bold"
+                                       Foreground="#F57F17"/>
+                        </StackPanel>
+                    </Border>
+                    <!-- Transfers -->
+                    <Border Background="#F3E5F5" BorderBrush="#CE93D8" BorderThickness="1"
+                            CornerRadius="8" Padding="16,12" MinWidth="160">
+                        <StackPanel>
+                            <TextBlock Text="Трансферный бюджет" FontSize="12" Foreground="#555"/>
+                            <TextBlock Text="{Binding TransferDisplay}" FontSize="20" FontWeight="Bold"
+                                       Foreground="#6A1B9A"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Income / Expense chart -->
+                <Border BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="6" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="Доходы и расходы (12 месяцев)"
+                                   FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <lvc:CartesianChart Series="{Binding FlowSeries}"
+                                            Height="200"
+                                            LegendPosition="Bottom"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Background="#80FFFFFF"
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="Загрузка..." HorizontalAlignment="Center"
+                       VerticalAlignment="Center" FontSize="16"/>
+        </Border>
+    </Grid>
+</UserControl>

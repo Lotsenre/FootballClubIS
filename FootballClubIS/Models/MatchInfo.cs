@@ -4,7 +4,9 @@ namespace FootballClubIS.Models
 {
     public class MatchInfo
     {
-        public int Id { get; set; }
+        public int Id         { get; set; }
+        public int HomeClubId { get; set; }
+        public int AwayClubId { get; set; }
         public string HomeTeam { get; set; } = "";
         public string AwayTeam { get; set; } = "";
         public string? HomeLogo { get; set; }

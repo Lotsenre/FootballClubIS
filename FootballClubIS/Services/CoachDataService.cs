@@ -34,11 +34,14 @@ SELECT
     ccc.join_date,
     ccc.contract_end_date,
     ccc.salary,
-    ccc.club_id
+    ccc.club_id,
+    cl.name      AS club_name,
+    cl.logo_path AS club_logo_path
 FROM coaches c
 JOIN persons per ON per.id = c.person_id
 LEFT JOIN agents a ON a.id = per.agent_id
 LEFT JOIN coach_current_contract ccc ON ccc.coach_id = c.id
+LEFT JOIN clubs cl ON cl.id = ccc.club_id
 WHERE c.user_id = @userId";
 
             await using (var cmd = new NpgsqlCommand(sql, conn))
@@ -66,7 +69,9 @@ WHERE c.user_id = @userId";
                         JoinDate       = reader.IsDBNull(reader.GetOrdinal("join_date"))     ? null : reader.GetDateTime(reader.GetOrdinal("join_date")),
                         ContractEndDate= reader.IsDBNull(reader.GetOrdinal("contract_end_date")) ? null : reader.GetDateTime(reader.GetOrdinal("contract_end_date")),
                         Salary         = reader.IsDBNull(reader.GetOrdinal("salary"))        ? null : reader.GetDecimal(reader.GetOrdinal("salary")),
-                        ClubId         = reader.IsDBNull(reader.GetOrdinal("club_id"))       ? null : reader.GetInt32(reader.GetOrdinal("club_id"))
+                        ClubId         = reader.IsDBNull(reader.GetOrdinal("club_id"))        ? null : reader.GetInt32(reader.GetOrdinal("club_id")),
+                        ClubName       = reader.IsDBNull(reader.GetOrdinal("club_name"))      ? null : reader.GetString(reader.GetOrdinal("club_name")),
+                        ClubLogoPath   = reader.IsDBNull(reader.GetOrdinal("club_logo_path")) ? null : reader.GetString(reader.GetOrdinal("club_logo_path"))
                     };
                 }
             }
@@ -112,12 +117,15 @@ WHERE (m.home_club_id = @cid OR m.away_club_id = @cid)
             const string sql = @"
 SELECT
     m.id,
+    m.home_club_id, m.away_club_id,
     ch.name AS home_team, ch.logo_path AS home_logo,
     ca.name AS away_team, ca.logo_path AS away_logo,
-    m.match_date, m.status::text, m.home_score, m.away_score
+    m.match_date, m.status::text, m.home_score, m.away_score,
+    comp.name AS competition_name
 FROM matches m
 JOIN clubs ch ON ch.id = m.home_club_id
 JOIN clubs ca ON ca.id = m.away_club_id
+LEFT JOIN competitions comp ON comp.id = m.competition_id
 WHERE m.home_club_id = @cid OR m.away_club_id = @cid
 ORDER BY m.match_date DESC";
 
@@ -128,15 +136,18 @@ ORDER BY m.match_date DESC";
             {
                 result.Add(new MatchInfo
                 {
-                    Id        = reader.GetInt32(0),
-                    HomeTeam  = reader.GetString(1),
-                    HomeLogo  = reader.IsDBNull(2) ? null : reader.GetString(2),
-                    AwayTeam  = reader.GetString(3),
-                    AwayLogo  = reader.IsDBNull(4) ? null : reader.GetString(4),
-                    MatchDate = reader.GetDateTime(5),
-                    Status    = reader.GetString(6),
-                    HomeScore = reader.IsDBNull(7) ? null : reader.GetInt32(7),
-                    AwayScore = reader.IsDBNull(8) ? null : reader.GetInt32(8)
+                    Id          = reader.GetInt32(0),
+                    HomeClubId  = reader.GetInt32(1),
+                    AwayClubId  = reader.GetInt32(2),
+                    HomeTeam    = reader.GetString(3),
+                    HomeLogo    = reader.IsDBNull(4) ? null : reader.GetString(4),
+                    AwayTeam    = reader.GetString(5),
+                    AwayLogo    = reader.IsDBNull(6) ? null : reader.GetString(6),
+                    MatchDate   = reader.GetDateTime(7),
+                    Status      = reader.GetString(8),
+                    HomeScore   = reader.IsDBNull(9)  ? null : reader.GetInt32(9),
+                    AwayScore   = reader.IsDBNull(10) ? null : reader.GetInt32(10),
+                    Competition = reader.IsDBNull(11) ? null : reader.GetString(11)
                 });
             }
             return result;
@@ -181,10 +192,13 @@ ORDER BY training_date";
             const string sql = @"
 SELECT
     pl.id,
+    pl.user_id,
     pc.shirt_number,
     per.last_name, per.first_name, per.middle_name,
     pos.code AS position_code,
-    pos.position_group::text AS position_group
+    pos.position_group::text AS position_group,
+    per.photo_path,
+    per.nationality
 FROM player_contracts pc
 JOIN players pl  ON pl.id  = pc.player_id
 JOIN persons per ON per.id = pl.person_id
@@ -197,20 +211,40 @@ ORDER BY pos.position_group, per.last_name";
             await using var r = await cmd.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                var ln = r.GetString(2);
-                var fn = r.GetString(3);
-                var mn = r.IsDBNull(4) ? null : r.GetString(4);
+                var ln = r.GetString(3);
+                var fn = r.GetString(4);
+                var mn = r.IsDBNull(5) ? null : r.GetString(5);
                 var fullName = string.IsNullOrEmpty(mn) ? $"{ln} {fn}" : $"{ln} {fn} {mn}";
                 result.Add(new PlayerListItem
                 {
                     PlayerId      = r.GetInt32(0),
-                    ShirtNumber   = r.IsDBNull(1) ? null : r.GetInt32(1),
+                    UserId        = r.IsDBNull(1) ? null : r.GetInt32(1),
+                    ShirtNumber   = r.IsDBNull(2) ? null : r.GetInt32(2),
                     FullName      = fullName,
-                    PositionCode  = r.IsDBNull(5) ? null : r.GetString(5),
-                    PositionGroup = r.IsDBNull(6) ? null : r.GetString(6)
+                    PositionCode  = r.IsDBNull(6) ? null : r.GetString(6),
+                    PositionGroup = r.IsDBNull(7) ? null : r.GetString(7),
+                    PhotoPath     = r.IsDBNull(8) ? null : r.GetString(8),
+                    Nationality   = r.IsDBNull(9) ? null : r.GetString(9)
                 });
             }
             return result;
+        }
+
+        public static async Task AddTrainingAsync(int coachId, DateTime date, string type, string timeOfDay)
+        {
+            await using var conn = DatabaseService.GetConnection();
+            await conn.OpenAsync();
+
+            const string sql = @"
+INSERT INTO trainings (coach_id, training_date, type, time_of_day)
+VALUES (@cid, @date, @type::training_type, @tod::time_of_day_type)";
+
+            await using var cmd = new NpgsqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("cid",  coachId);
+            cmd.Parameters.AddWithValue("date", date.Date);
+            cmd.Parameters.AddWithValue("type", type);
+            cmd.Parameters.AddWithValue("tod",  timeOfDay);
+            await cmd.ExecuteNonQueryAsync();
         }
 
         public static async Task<List<ContractInfo>> GetCoachContractsAsync(int coachId)

@@ -13,24 +13,38 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,16,0">
-                        <Border Background="#E8E8E8" Width="48" Height="48" CornerRadius="4"
-                                HorizontalAlignment="Right" Margin="0,0,0,4">
-                            <TextBlock Text="🏟" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-                        </Border>
+                        <Grid Width="48" Height="48" HorizontalAlignment="Right" Margin="0,0,0,4">
+                            <Border Background="#E8E8E8" CornerRadius="4">
+                                <TextBlock Text="🏟" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+                            </Border>
+                            <Image Source="{Binding HomeLogo}" Stretch="Uniform">
+                                <Image.Clip>
+                                    <RectangleGeometry Rect="0,0,48,48" RadiusX="4" RadiusY="4"/>
+                                </Image.Clip>
+                            </Image>
+                        </Grid>
                         <TextBlock Text="{Binding HomeTeam}" HorizontalAlignment="Right"
                                    FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="120"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" HorizontalAlignment="Center">
                         <TextBlock Text="{Binding DateDisplay}" HorizontalAlignment="Center"
-                                   FontSize="11" Foreground="#666" Margin="0,0,0,4"/>
+                                   FontSize="11" Foreground="#666" Margin="0,0,0,2"/>
+                        <TextBlock Text="{Binding Competition}" HorizontalAlignment="Center"
+                                   FontSize="10" Foreground="#888" Margin="0,0,0,4"/>
                         <TextBlock Text="{Binding ScoreDisplay}" HorizontalAlignment="Center"
                                    FontSize="22" FontWeight="Bold" Foreground="#1B5E20"/>
                     </StackPanel>
                     <StackPanel Grid.Column="2" HorizontalAlignment="Left" Margin="16,0,0,0">
-                        <Border Background="#E8E8E8" Width="48" Height="48" CornerRadius="4"
-                                HorizontalAlignment="Left" Margin="0,0,0,4">
-                            <TextBlock Text="🏟" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
-                        </Border>
+                        <Grid Width="48" Height="48" HorizontalAlignment="Left" Margin="0,0,0,4">
+                            <Border Background="#E8E8E8" CornerRadius="4">
+                                <TextBlock Text="🏟" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+                            </Border>
+                            <Image Source="{Binding AwayLogo}" Stretch="Uniform">
+                                <Image.Clip>
+                                    <RectangleGeometry Rect="0,0,48,48" RadiusX="4" RadiusY="4"/>
+                                </Image.Clip>
+                            </Image>
+                        </Grid>
                         <TextBlock Text="{Binding AwayTeam}" HorizontalAlignment="Left"
                                    FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="120"/>
                     </StackPanel>
@@ -42,14 +56,38 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
             <Border Background="#4CAF50" Padding="16,8">
-                <TextBlock Text="Прошедшие" Foreground="White" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                <TextBlock Text="Прошедшие" Foreground="White" FontSize="14" FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
             </Border>
-            <ItemsControl ItemsSource="{Binding PastMatches}" ItemTemplate="{StaticResource MatchItemTemplate}"/>
+            <ListBox ItemsSource="{Binding PastMatches}"
+                     SelectedItem="{Binding SelectedMatch, Mode=TwoWay}"
+                     ItemTemplate="{StaticResource MatchItemTemplate}"
+                     BorderThickness="0" Background="Transparent">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
 
             <Border Background="#2E7D32" Padding="16,8" Margin="0,12,0,0">
-                <TextBlock Text="Предстоящие" Foreground="White" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                <TextBlock Text="Предстоящие" Foreground="White" FontSize="14" FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
             </Border>
-            <ItemsControl ItemsSource="{Binding UpcomingMatches}" ItemTemplate="{StaticResource MatchItemTemplate}"/>
+            <ListBox ItemsSource="{Binding UpcomingMatches}"
+                     SelectedItem="{Binding SelectedMatch, Mode=TwoWay}"
+                     ItemTemplate="{StaticResource MatchItemTemplate}"
+                     BorderThickness="0" Background="Transparent">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

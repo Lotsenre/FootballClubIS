@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+
+# User-specific files
+*.user
+.vs/
+.vscode/
+
+# Local Claude config
+.claude/
+
+# Temp generation scripts
+_*.py
+_*.ps1
+
+# Misc artifacts
+corrections.docx
+corrections_text.txt
+test/

@@ -21,8 +21,10 @@ namespace FootballClubIS.Models
         public DateTime? BirthDate { get; set; }
         public string? PlaceOfBirth { get; set; }
         public string? Nationality { get; set; }
-        public string? PhotoPath { get; set; }
+        public string? PhotoPath    { get; set; }
         public string? Achievements { get; set; }
+        public string? ClubName     { get; set; }
+        public string? ClubLogoPath { get; set; }
 
         // Agent
         public string? AgentName { get; set; }

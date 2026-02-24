@@ -1,0 +1,54 @@
+<UserControl x:Class="FootballClubIS.Views.FinanceTransferValuePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="White">
+    <Grid>
+        <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBoolToVisibility}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Трансферная стоимость" FontSize="18" FontWeight="Bold"
+                       Foreground="#1B5E20" Margin="16,12,16,8"/>
+
+            <!-- Player selector + current value -->
+            <Grid Grid.Row="1" Margin="16,0,16,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="260"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Игрок:" VerticalAlignment="Center" FontSize="13" Margin="0,0,8,0"/>
+                <ComboBox Grid.Column="1"
+                          ItemsSource="{Binding Players}"
+                          SelectedItem="{Binding SelectedPlayer}"
+                          DisplayMemberPath="FullName"
+                          FontSize="13"/>
+                <TextBlock Grid.Column="2" Text="Текущая стоимость:" VerticalAlignment="Center"
+                           FontSize="13" Margin="16,0,8,0"/>
+                <TextBlock Grid.Column="3" Text="{Binding CurrentValueDisplay}"
+                           VerticalAlignment="Center" FontSize="16" FontWeight="Bold"
+                           Foreground="#1B5E20"/>
+            </Grid>
+
+            <!-- Value history chart -->
+            <Border Grid.Row="2" Margin="16,0,16,12"
+                    BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="6" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="Динамика стоимости (€M)" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <lvc:CartesianChart Series="{Binding ValueSeries}" Height="280"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Background="#80FFFFFF"
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="Загрузка..." HorizontalAlignment="Center"
+                       VerticalAlignment="Center" FontSize="16"/>
+        </Border>
+    </Grid>
+</UserControl>

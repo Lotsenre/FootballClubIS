@@ -1,0 +1,45 @@
+<Window x:Class="FootballClubIS.Views.AddTrainingDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить тренировку"
+        Width="380" Height="300"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        ResizeMode="NoResize">
+    <StackPanel Margin="20">
+
+        <!-- Date (read-only) -->
+        <TextBlock Text="Дата тренировки" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+        <TextBlock x:Name="DateLabel" FontSize="14" FontWeight="Bold"
+                   Foreground="#1B5E20" Margin="0,0,0,12"/>
+
+        <!-- Type -->
+        <TextBlock Text="Тип тренировки" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+        <ComboBox x:Name="TypeCombo" Margin="0,0,0,12" Height="32" FontSize="13">
+            <ComboBoxItem Content="Физическая" Tag="physical"/>
+            <ComboBoxItem Content="Тактическая" Tag="tactical"/>
+            <ComboBoxItem Content="Техническая" Tag="technical"/>
+            <ComboBoxItem Content="Восстановительная" Tag="recovery"/>
+        </ComboBox>
+
+        <!-- Time of day -->
+        <TextBlock Text="Время суток" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+        <ComboBox x:Name="TimeCombo" Margin="0,0,0,20" Height="32" FontSize="13">
+            <ComboBoxItem Content="Утро" Tag="morning"/>
+            <ComboBoxItem Content="День" Tag="afternoon"/>
+            <ComboBoxItem Content="Вечер" Tag="evening"/>
+        </ComboBox>
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Click="Cancel_Click"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8"
+                    Cursor="Hand" FontSize="13" Margin="0,0,8,0"/>
+            <Button Content="Добавить" Click="Add_Click"
+                    Background="#4CAF50" Foreground="White"
+                    BorderThickness="0" Padding="14,8"
+                    Cursor="Hand" FontSize="13"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

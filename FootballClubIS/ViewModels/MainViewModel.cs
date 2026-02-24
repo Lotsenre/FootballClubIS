@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Input;
 using FootballClubIS.Helpers;
 using FootballClubIS.Models;
@@ -12,6 +11,7 @@ namespace FootballClubIS.ViewModels
     {
         private BaseViewModel? _currentPage;
         private NavItem?       _selectedNavItem;
+        private bool           _isSidebarExpanded = true;
 
         public User CurrentUser { get; }
 
@@ -37,12 +37,36 @@ namespace FootballClubIS.ViewModels
             }
         }
 
+        public bool IsSidebarExpanded
+        {
+            get => _isSidebarExpanded;
+            set
+            {
+                SetProperty(ref _isSidebarExpanded, value);
+                OnPropertyChanged(nameof(SidebarWidth));
+                OnPropertyChanged(nameof(NavLabelVisibility));
+            }
+        }
+
+        public double SidebarWidth    => _isSidebarExpanded ? 160 : 52;
+        public System.Windows.Visibility NavLabelVisibility =>
+            _isSidebarExpanded
+                ? System.Windows.Visibility.Visible
+                : System.Windows.Visibility.Collapsed;
+
         // Sort buttons in header are only relevant for CoachPlayersViewModel
         public bool ShowSortButtons => CurrentPage is CoachPlayersViewModel;
 
-        public ICommand SortByPositionCommand { get; }
-        public ICommand SortByNameCommand     { get; }
-        public ICommand ExitCommand           { get; }
+        public ICommand SortByPositionCommand  { get; }
+        public ICommand SortByNameCommand      { get; }
+        public ICommand ExitCommand            { get; }
+        public ICommand ToggleSidebarCommand   { get; }
+        public ICommand CloseCommand           { get; }
+        public ICommand MinimizeCommand        { get; }
+        public ICommand MaximizeCommand        { get; }
+
+        /// <summary>Raised when the user requests logout — MainWindow subscribes and performs the navigation.</summary>
+        public event Action? LogoutRequested;
 
         public MainViewModel(User user)
         {
@@ -59,7 +83,24 @@ namespace FootballClubIS.ViewModels
                 if (CurrentPage is CoachPlayersViewModel vm)
                     vm.SortByNameCommand.Execute(null);
             });
-            ExitCommand = new RelayCommand(_ => Application.Current.Shutdown());
+
+            ExitCommand          = new RelayCommand(_ => LogoutRequested?.Invoke());
+            ToggleSidebarCommand = new RelayCommand(_ => IsSidebarExpanded = !IsSidebarExpanded);
+
+            CloseCommand    = new RelayCommand(_ => System.Windows.Application.Current.MainWindow?.Close());
+            MinimizeCommand = new RelayCommand(_ =>
+            {
+                if (System.Windows.Application.Current.MainWindow != null)
+                    System.Windows.Application.Current.MainWindow.WindowState = System.Windows.WindowState.Minimized;
+            });
+            MaximizeCommand = new RelayCommand(_ =>
+            {
+                var win = System.Windows.Application.Current.MainWindow;
+                if (win == null) return;
+                win.WindowState = win.WindowState == System.Windows.WindowState.Maximized
+                    ? System.Windows.WindowState.Normal
+                    : System.Windows.WindowState.Maximized;
+            });
 
             // Navigate to first item
             if (NavItems.Count > 0)
@@ -125,6 +166,42 @@ namespace FootballClubIS.ViewModels
                         if (cid > 0) await cctvm.LoadAsync(cid, CurrentUser.Email);
                     }
                     break;
+                case TournamentsViewModel tvm:
+                    await tvm.LoadAsync();
+                    break;
+                case Finance.FinanceDashboardViewModel fdvm:
+                    await fdvm.LoadAsync();
+                    break;
+                case Finance.FinanceContractsViewModel fcvm:
+                    await fcvm.LoadAsync();
+                    break;
+                case Finance.FinanceSalaryViewModel fsvm:
+                    await fsvm.LoadAsync();
+                    break;
+                case Finance.FinanceTransferValueViewModel ftvvm:
+                    await ftvvm.LoadAsync();
+                    break;
+                case Finance.FinanceReportsViewModel frvvm:
+                    await frvvm.LoadAsync();
+                    break;
+                case Admin.AdminDashboardViewModel advm:
+                    await advm.LoadAsync();
+                    break;
+                case Admin.AdminUsersViewModel auvvm:
+                    await auvvm.LoadAsync();
+                    break;
+                case Admin.AdminMatchesViewModel amvvm:
+                    await amvvm.LoadAsync();
+                    break;
+                case Admin.AdminTournamentsViewModel atvvm:
+                    await atvvm.LoadAsync();
+                    break;
+                case Admin.AdminPlayersViewModel apvvm:
+                    await apvvm.LoadAsync();
+                    break;
+                case Admin.AdminReferenceViewModel arvvm:
+                    await arvvm.LoadAsync();
+                    break;
             }
         }
 
@@ -158,22 +235,42 @@ namespace FootballClubIS.ViewModels
         {
             "player" => new List<NavItem>
             {
-                new() { Label = "Профиль",    Factory = () => new PlayerProfileViewModel()   },
-                new() { Label = "Тренировки", Factory = () => new PlayerTrainingsViewModel() },
-                new() { Label = "Матчи",      Factory = () => new PlayerMatchesViewModel()   },
-                new() { Label = "Контракт",   Factory = () => new PlayerContractViewModel()  }
+                new() { Label = "Профиль",    Icon = "\uE77B", Factory = () => new PlayerProfileViewModel()   },
+                new() { Label = "Тренировки", Icon = "\uECA3", Factory = () => new PlayerTrainingsViewModel() },
+                new() { Label = "Матчи",      Icon = "\uE7C8", Factory = () => new PlayerMatchesViewModel()   },
+                new() { Label = "Турниры",    Icon = "\uE7BF", Factory = () => new TournamentsViewModel()     },
+                new() { Label = "Контракт",   Icon = "\uE8A1", Factory = () => new PlayerContractViewModel()  }
             },
             "coach" => new List<NavItem>
             {
-                new() { Label = "Профиль",    Factory = () => new CoachProfileViewModel()   },
-                new() { Label = "Тренировки", Factory = () => new CoachTrainingsViewModel() },
-                new() { Label = "Матчи",      Factory = () => new CoachMatchesViewModel()   },
-                new() { Label = "Игроки",     Factory = () => new CoachPlayersViewModel()   },
-                new() { Label = "Контракт",   Factory = () => new CoachContractViewModel()  }
+                new() { Label = "Профиль",    Icon = "\uE77B", Factory = () => new CoachProfileViewModel()   },
+                new() { Label = "Тренировки", Icon = "\uECA3", Factory = () => new CoachTrainingsViewModel() },
+                new() { Label = "Матчи",      Icon = "\uE7C8", Factory = () => new CoachMatchesViewModel()   },
+                new() { Label = "Игроки",     Icon = "\uE716", Factory = () => new CoachPlayersViewModel()   },
+                new() { Label = "Турниры",    Icon = "\uE7BF", Factory = () => new TournamentsViewModel()    },
+                new() { Label = "Контракт",   Icon = "\uE8A1", Factory = () => new CoachContractViewModel()  }
+            },
+            "finance" => new List<NavItem>
+            {
+                new() { Label = "Бюджет",         Icon = "\uE81E", Factory = () => new Finance.FinanceDashboardViewModel()   },
+                new() { Label = "Контракты игр.",  Icon = "\uE8A1", Factory = () => new Finance.FinanceContractsViewModel(Finance.FinanceContractsViewModel.ContractType.Player) },
+                new() { Label = "Контракты тр.",   Icon = "\uE8A1", Factory = () => new Finance.FinanceContractsViewModel(Finance.FinanceContractsViewModel.ContractType.Coach)  },
+                new() { Label = "Зарплаты",        Icon = "\uE8C7", Factory = () => new Finance.FinanceSalaryViewModel()      },
+                new() { Label = "Стоимость",       Icon = "\uE8D2", Factory = () => new Finance.FinanceTransferValueViewModel()},
+                new() { Label = "Отчёты",          Icon = "\uE9F9", Factory = () => new Finance.FinanceReportsViewModel()     }
+            },
+            "admin" => new List<NavItem>
+            {
+                new() { Label = "Обзор системы",  Icon = "\uE81E", Factory = () => new Admin.AdminDashboardViewModel()   },
+                new() { Label = "Пользователи",   Icon = "\uE77B", Factory = () => new Admin.AdminUsersViewModel()       },
+                new() { Label = "Матчи",          Icon = "\uE7C8", Factory = () => new Admin.AdminMatchesViewModel()     },
+                new() { Label = "Турниры",        Icon = "\uE7BF", Factory = () => new Admin.AdminTournamentsViewModel() },
+                new() { Label = "Игроки",         Icon = "\uE716", Factory = () => new Admin.AdminPlayersViewModel()     },
+                new() { Label = "Справочники",    Icon = "\uE8FD", Factory = () => new Admin.AdminReferenceViewModel()   }
             },
             _ => new List<NavItem>
             {
-                new() { Label = "Профиль",    Factory = () => new PlayerProfileViewModel() }
+                new() { Label = "Профиль", Icon = "\uE77B", Factory = () => new PlayerProfileViewModel() }
             }
         };
     }

@@ -30,6 +30,10 @@ namespace FootballClubIS.Models
         public int? HeightCm { get; set; }
         public string? DominantFoot { get; set; }
 
+        // Club
+        public string? ClubName     { get; set; }
+        public string? ClubLogoPath { get; set; }
+
         // Contract (from player_current_contract view)
         public int? ShirtNumber { get; set; }
         public string? MainPosition { get; set; }       // position code
