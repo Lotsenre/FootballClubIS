@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\App.xaml
-13-520903840
+29-78268603
 22-2075574007
-42359772583
-217-1635013578
-Themes\DarkTheme.xaml;Themes\LightTheme.xaml;Views\CoachContractPage.xaml;Views\CoachMatchesPage.xaml;Views\CoachPlayersPage.xaml;Views\CoachProfilePage.xaml;Views\CoachTrainingsPage.xaml;Views\LoginWindow.xaml;Views\MainWindow.xaml;Views\PlayerContractPage.xaml;Views\PlayerMatchesPage.xaml;Views\PlayerProfilePage.xaml;Views\PlayerTrainingsPage.xaml;
+84-1414471390
+218-233373042
+Themes\DarkTheme.xaml;Themes\LightTheme.xaml;Views\AddTrainingDialog.xaml;Views\AdminDashboardPage.xaml;Views\AdminMatchesPage.xaml;Views\AdminPlayersPage.xaml;Views\AdminReferencePage.xaml;Views\AdminTournamentsPage.xaml;Views\AdminUsersPage.xaml;Views\CoachContractPage.xaml;Views\CoachMatchesPage.xaml;Views\CoachPlayersPage.xaml;Views\CoachProfilePage.xaml;Views\CoachTrainingsPage.xaml;Views\FinanceContractsPage.xaml;Views\FinanceDashboardPage.xaml;Views\FinanceReportsPage.xaml;Views\FinanceSalaryPage.xaml;Views\FinanceTransferValuePage.xaml;Views\LoginWindow.xaml;Views\MainWindow.xaml;Views\MatchDetailWindow.xaml;Views\MatchLineupWindow.xaml;Views\PlayerContractPage.xaml;Views\PlayerMatchesPage.xaml;Views\PlayerProfilePage.xaml;Views\PlayerStatsWindow.xaml;Views\PlayerTrainingsPage.xaml;Views\TournamentsPage.xaml;
 
 False
 
