@@ -19,14 +19,13 @@ namespace FootballClubIS.ViewModels.Finance
 
         public string BalanceDisplay => $"{Budget.TotalBalance:N0} ₽";
         public string PayrollDisplay => $"{Budget.PayrollMonthly:N0} ₽/мес";
-        public string TransferDisplay => $"€ {Budget.TransferBudget / 1_000_000:F1}M";
 
-        public async Task LoadAsync(int clubId = 1)
+        public async Task LoadAsync()
         {
             IsLoading = true;
             try
             {
-                Budget = await FinanceService.GetBudgetSummaryAsync(clubId);
+                Budget = await FinanceService.GetBudgetSummaryAsync();
 
                 var income  = new LineSeries<decimal>
                 {
@@ -48,7 +47,6 @@ namespace FootballClubIS.ViewModels.Finance
                 OnPropertyChanged(nameof(FlowSeries));
                 OnPropertyChanged(nameof(BalanceDisplay));
                 OnPropertyChanged(nameof(PayrollDisplay));
-                OnPropertyChanged(nameof(TransferDisplay));
             }
             catch { }
             finally { IsLoading = false; }

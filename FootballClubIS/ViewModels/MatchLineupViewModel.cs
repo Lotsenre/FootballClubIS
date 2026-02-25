@@ -19,6 +19,10 @@ namespace FootballClubIS.ViewModels
         public int?   ShirtNumber { get; set; }
         public string? PhotoPath  { get; set; }
 
+        // Unavailability: "injured", "suspended", or null
+        public string? UnavailableReason { get; set; }
+        public bool IsAvailable => string.IsNullOrEmpty(UnavailableReason);
+
         private bool _isStarter;
         public bool IsStarter
         {
@@ -34,6 +38,12 @@ namespace FootballClubIS.ViewModels
         }
 
         public string NumberDisplay => ShirtNumber.HasValue ? $"#{ShirtNumber}" : "#";
+        public string UnavailableIcon => UnavailableReason switch
+        {
+            "suspended" => "🟥",
+            "injured"   => "❌",
+            _           => ""
+        };
     }
 
     public class MatchLineupViewModel : BaseViewModel
@@ -89,11 +99,12 @@ namespace FootballClubIS.ViewModels
                 {
                     Players.Add(new LineupPlayerItem
                     {
-                        PlayerId    = p.PlayerId,
-                        FullName    = p.FullName,
-                        Position    = p.PositionCode,
-                        ShirtNumber = p.ShirtNumber,
-                        PhotoPath   = p.PhotoPath
+                        PlayerId          = p.PlayerId,
+                        FullName          = p.FullName,
+                        Position          = p.PositionCode,
+                        ShirtNumber       = p.ShirtNumber,
+                        PhotoPath         = p.PhotoPath,
+                        UnavailableReason = p.UnavailableReason
                     });
                 }
 
@@ -110,10 +121,9 @@ namespace FootballClubIS.ViewModels
             await conn.OpenAsync();
             const string sql = @"
 SELECT player_id, is_starting FROM match_lineups
-WHERE match_id = @mid AND club_id = @cid";
+WHERE match_id = @mid";
             await using var cmd = new NpgsqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("mid", _matchId);
-            cmd.Parameters.AddWithValue("cid", _clubId);
             await using var r = await cmd.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
@@ -137,23 +147,21 @@ WHERE match_id = @mid AND club_id = @cid";
                 await conn.OpenAsync();
                 await using var tx = await conn.BeginTransactionAsync();
 
-                const string del = "DELETE FROM match_lineups WHERE match_id = @mid AND club_id = @cid";
+                const string del = "DELETE FROM match_lineups WHERE match_id = @mid";
                 await using (var cmd = new NpgsqlCommand(del, conn, tx))
                 {
                     cmd.Parameters.AddWithValue("mid", _matchId);
-                    cmd.Parameters.AddWithValue("cid", _clubId);
                     await cmd.ExecuteNonQueryAsync();
                 }
 
                 const string ins = @"
-INSERT INTO match_lineups (match_id, player_id, club_id, is_starting)
-VALUES (@mid, @pid, @cid, @start)";
+INSERT INTO match_lineups (match_id, player_id, is_starting)
+VALUES (@mid, @pid, @start)";
                 foreach (var p in Players.Where(x => x.IsStarter || x.IsSubstitute))
                 {
                     await using var cmd = new NpgsqlCommand(ins, conn, tx);
                     cmd.Parameters.AddWithValue("mid",   _matchId);
                     cmd.Parameters.AddWithValue("pid",   p.PlayerId);
-                    cmd.Parameters.AddWithValue("cid",   _clubId);
                     cmd.Parameters.AddWithValue("start", p.IsStarter);
                     await cmd.ExecuteNonQueryAsync();
                 }

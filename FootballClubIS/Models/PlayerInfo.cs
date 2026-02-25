@@ -23,6 +23,9 @@ namespace FootballClubIS.Models
         public string? PhotoPath { get; set; }
         public string? Achievements { get; set; }
 
+        // Flag
+        public string? NationalityFlagPath { get; set; }
+
         // Agent
         public string? AgentName { get; set; }
 

@@ -188,7 +188,7 @@
                                         <Ellipse Width="80" Height="80"
                                                  Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                         <Ellipse Width="80" Height="80"
-                                                 Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
+                                                 Stroke="#1B5E20" StrokeThickness="8" Fill="Transparent"
                                                  StrokeDashArray="{Binding Player.StartPercentage, Converter={StaticResource PercentToStrokeDash}}"
                                                  RenderTransformOrigin="0.5,0.5">
                                             <Ellipse.RenderTransform>
@@ -218,7 +218,7 @@
                                         <Ellipse Width="80" Height="80"
                                                  Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                         <Ellipse Width="80" Height="80"
-                                                 Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
+                                                 Stroke="#1B5E20" StrokeThickness="8" Fill="Transparent"
                                                  StrokeDashArray="{Binding Player.AvgMinutesPercent, Converter={StaticResource PercentToStrokeDash}}"
                                                  RenderTransformOrigin="0.5,0.5">
                                             <Ellipse.RenderTransform>
@@ -247,7 +247,7 @@
                                         <Ellipse Width="80" Height="80"
                                                  Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
                                         <Ellipse Width="80" Height="80"
-                                                 Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
+                                                 Stroke="#1B5E20" StrokeThickness="8" Fill="Transparent"
                                                  StrokeDashArray="{Binding Player.AssistRatePercent, Converter={StaticResource PercentToStrokeDash}}"
                                                  RenderTransformOrigin="0.5,0.5">
                                             <Ellipse.RenderTransform>

@@ -1,0 +1,69 @@
+<Window x:Class="FootballClubIS.Views.EditPlayerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактировать игрока"
+        Width="460" Height="560"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        ResizeMode="NoResize">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <StackPanel>
+            <TextBlock x:Name="PlayerHeader" FontSize="14" FontWeight="Bold"
+                       Foreground="#1B5E20" Margin="0,0,0,16" TextWrapping="Wrap"/>
+
+            <!-- Last name -->
+            <TextBlock Text="Фамилия" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <TextBox x:Name="LastNameBox" Height="32" FontSize="13"
+                     BorderBrush="#C8E6C9" Margin="0,0,0,10"/>
+
+            <!-- First name -->
+            <TextBlock Text="Имя" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <TextBox x:Name="FirstNameBox" Height="32" FontSize="13"
+                     BorderBrush="#C8E6C9" Margin="0,0,0,10"/>
+
+            <!-- Middle name -->
+            <TextBlock Text="Отчество" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <TextBox x:Name="MiddleNameBox" Height="32" FontSize="13"
+                     BorderBrush="#C8E6C9" Margin="0,0,0,10"/>
+
+            <!-- Birth date -->
+            <TextBlock Text="Дата рождения" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <DatePicker x:Name="BirthDatePicker" Height="32" FontSize="13"
+                        BorderBrush="#C8E6C9" Margin="0,0,0,10"/>
+
+            <!-- Nationality -->
+            <TextBlock Text="Гражданство" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <TextBox x:Name="NationalityBox" Height="32" FontSize="13"
+                     BorderBrush="#C8E6C9" Margin="0,0,0,10"/>
+
+            <!-- Position -->
+            <TextBlock Text="Позиция (амплуа)" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <ComboBox x:Name="PositionCombo" Height="32" FontSize="13"
+                      DisplayMemberPath="FullName"
+                      BorderBrush="#C8E6C9" Margin="0,0,0,10"/>
+
+            <!-- Shirt number -->
+            <TextBlock Text="Игровой номер" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <TextBox x:Name="ShirtNumberBox" Width="80" Height="32" FontSize="14"
+                     HorizontalAlignment="Left" HorizontalContentAlignment="Center"
+                     BorderBrush="#C8E6C9" Margin="0,0,0,10"/>
+
+            <!-- Market value -->
+            <TextBlock Text="Трансферная стоимость (EUR)" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+            <TextBox x:Name="MarketValueBox" Height="32" FontSize="13"
+                     BorderBrush="#C8E6C9" Margin="0,0,0,20"/>
+
+            <!-- Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" Click="Cancel_Click"
+                        Background="#E0E0E0" Foreground="#333"
+                        BorderThickness="0" Padding="14,8"
+                        Cursor="Hand" FontSize="13" Margin="0,0,8,0"/>
+                <Button Content="Сохранить" Click="Save_Click"
+                        Background="#4CAF50" Foreground="White"
+                        BorderThickness="0" Padding="14,8"
+                        Cursor="Hand" FontSize="13"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

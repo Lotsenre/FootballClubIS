@@ -32,13 +32,13 @@ namespace FootballClubIS.ViewModels.Finance
             ExportPdfCommand = new RelayCommand(_ => ExportPdf(), _ => SelectedReport != null);
         }
 
-        public async Task LoadAsync(int clubId = 1)
+        public async Task LoadAsync()
         {
             IsLoading = true;
             Reports.Clear();
             try
             {
-                var list = await FinanceService.GetSeasonReportsAsync(clubId);
+                var list = await FinanceService.GetSeasonReportsAsync();
                 foreach (var r in list) Reports.Add(r);
                 if (Reports.Count > 0) SelectedReport = Reports[0];
             }
@@ -80,10 +80,10 @@ namespace FootballClubIS.ViewModels.Finance
                         col.Item().Table(t =>
                         {
                             t.ColumnsDefinition(c => { c.RelativeColumn(); c.RelativeColumn(); });
-                            t.Cell().Text("Оклады");
-                            t.Cell().Text(report.SalariesDisplay);
-                            t.Cell().Text("Бонусы");
-                            t.Cell().Text(report.BonusesDisplay);
+                            t.Cell().Text("Зарплаты игроков");
+                            t.Cell().Text(report.PlayerSalariesDisplay);
+                            t.Cell().Text("Зарплаты тренеров");
+                            t.Cell().Text(report.CoachSalariesDisplay);
                         });
 
                         col.Item().Text("Трансферы").Bold();

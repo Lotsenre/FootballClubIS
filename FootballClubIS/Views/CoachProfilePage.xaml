@@ -148,7 +148,7 @@
                             <StackPanel Margin="8,0">
                                 <Grid Width="80" Height="80">
                                     <Ellipse Width="80" Height="80" Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
-                                    <Ellipse Width="80" Height="80" Stroke="#4CAF50" StrokeThickness="8" Fill="Transparent"
+                                    <Ellipse Width="80" Height="80" Stroke="#1B5E20" StrokeThickness="8" Fill="Transparent"
                                              StrokeDashArray="{Binding Coach.WinPercent, Converter={StaticResource PercentToStrokeDash}}"
                                              RenderTransformOrigin="0.5,0.5">
                                         <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
@@ -169,8 +169,8 @@
                             <!-- Draw% -->
                             <StackPanel Margin="8,0">
                                 <Grid Width="80" Height="80">
-                                    <Ellipse Width="80" Height="80" Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
-                                    <Ellipse Width="80" Height="80" Stroke="#FFC107" StrokeThickness="8" Fill="Transparent"
+                                    <Ellipse Width="80" Height="80" Stroke="#FFF9C4" StrokeThickness="8" Fill="Transparent"/>
+                                    <Ellipse Width="80" Height="80" Stroke="#F9A825" StrokeThickness="8" Fill="Transparent"
                                              StrokeDashArray="{Binding Coach.DrawPercent, Converter={StaticResource PercentToStrokeDash}}"
                                              RenderTransformOrigin="0.5,0.5">
                                         <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
@@ -191,8 +191,8 @@
                             <!-- Loss% -->
                             <StackPanel Margin="8,0">
                                 <Grid Width="80" Height="80">
-                                    <Ellipse Width="80" Height="80" Stroke="#A5D6A7" StrokeThickness="8" Fill="Transparent"/>
-                                    <Ellipse Width="80" Height="80" Stroke="#F44336" StrokeThickness="8" Fill="Transparent"
+                                    <Ellipse Width="80" Height="80" Stroke="#FFCDD2" StrokeThickness="8" Fill="Transparent"/>
+                                    <Ellipse Width="80" Height="80" Stroke="#C62828" StrokeThickness="8" Fill="Transparent"
                                              StrokeDashArray="{Binding Coach.LossPercent, Converter={StaticResource PercentToStrokeDash}}"
                                              RenderTransformOrigin="0.5,0.5">
                                         <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>

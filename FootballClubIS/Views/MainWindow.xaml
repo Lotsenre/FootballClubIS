@@ -253,15 +253,12 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <!-- Icon always visible -->
-                                    <TextBlock Text="{Binding Icon}"
-                                               FontFamily="Segoe MDL2 Assets"
-                                               FontSize="15"
-                                               Foreground="#A5D6A7"
-                                               VerticalAlignment="Center"
-                                               Width="22"
-                                               TextAlignment="Center"
-                                               Margin="0,0,6,0"/>
+                                    <!-- Image icon from file -->
+                                    <Image Source="{Binding IconPath}"
+                                           Width="20" Height="20"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,8,0"
+                                           RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <!-- Label: hidden when collapsed -->
                                     <TextBlock Text="{Binding Label}"
                                                FontSize="13"
@@ -276,7 +273,6 @@
 
                     <!-- Exit button -->
                     <Button Grid.Row="1"
-                            Content="Выход"
                             Command="{Binding ExitCommand}"
                             Foreground="White"
                             FontSize="13"
@@ -284,9 +280,18 @@
                             BorderThickness="0"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Left"
-                            Padding="16,10"
+                            Padding="10,10"
                             Cursor="Hand"
-                            Margin="0,0,0,16"/>
+                            Margin="0,0,0,16">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{Binding ExitIconPath}" Width="20" Height="20"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <TextBlock Text="Выход" Foreground="White" FontSize="13"
+                                       VerticalAlignment="Center"
+                                       Visibility="{Binding NavLabelVisibility}"/>
+                        </StackPanel>
+                    </Button>
                 </Grid>
 
                 <!-- Page content -->

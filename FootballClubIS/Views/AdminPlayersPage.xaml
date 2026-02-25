@@ -32,11 +32,28 @@
                 </Button>
             </Grid>
 
-            <TextBox Grid.Row="1" Margin="16,0,16,8"
-                     Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"
-                     Tag="Поиск по имени, клубу, национальности..."
-                     Padding="8,6" FontSize="13"
-                     BorderBrush="#C8E6C9" BorderThickness="1"/>
+            <!-- Filters row -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="16,0,16,8">
+                <TextBox Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"
+                         Tag="Поиск по имени..."
+                         Width="200" Padding="8,6" FontSize="13"
+                         BorderBrush="#C8E6C9" BorderThickness="1" Margin="0,0,8,0"/>
+                <ComboBox ItemsSource="{Binding PositionFilters}"
+                          SelectedItem="{Binding SelectedPosition}"
+                          DisplayMemberPath="Name"
+                          Width="160" Padding="8,6" FontSize="13"
+                          BorderBrush="#C8E6C9" BorderThickness="1" Margin="0,0,8,0"/>
+                <ComboBox ItemsSource="{Binding AgeFilters}"
+                          SelectedItem="{Binding SelectedAge}"
+                          DisplayMemberPath="Name"
+                          Width="120" Padding="8,6" FontSize="13"
+                          BorderBrush="#C8E6C9" BorderThickness="1" Margin="0,0,8,0"/>
+                <ComboBox ItemsSource="{Binding SortOptions}"
+                          SelectedItem="{Binding SelectedSort}"
+                          DisplayMemberPath="Name"
+                          Width="130" Padding="8,6" FontSize="13"
+                          BorderBrush="#C8E6C9" BorderThickness="1"/>
+            </StackPanel>
 
             <Border Grid.Row="2" Margin="16,0,16,12"
                     BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="6">
@@ -54,12 +71,14 @@
                                 <ColumnDefinition Width="110"/>
                                 <ColumnDefinition Width="160"/>
                                 <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="80"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="ФИО"          Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="1" Text="Позиция"      Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="2" Text="Национальность" Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="3" Text="Клуб"         Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="4" Text="Возраст"      Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Column="5" Text=""             Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Grid>
                     </Border>
 
@@ -84,12 +103,32 @@
                                             <ColumnDefinition Width="110"/>
                                             <ColumnDefinition Width="160"/>
                                             <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="80"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding FullName}"    FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Position}"   FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="2" Text="{Binding Nationality}" FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="3" Text="{Binding Club}"        FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="4" Text="{Binding AgeDisplay}"  FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                        <Button Grid.Column="5" Content="Изменить"
+                                                FontSize="11" Padding="6,3"
+                                                Background="#FF9800" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.EditPlayerCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                            CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="#F57C00"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

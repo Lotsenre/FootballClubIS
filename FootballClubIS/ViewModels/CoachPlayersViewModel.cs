@@ -12,33 +12,26 @@ namespace FootballClubIS.ViewModels
 {
     public class CoachPlayersViewModel : BaseViewModel
     {
-        // Position group sort order
+        // Fine-grained position sort order by position code
         private static readonly Dictionary<string, int> PositionOrder = new(System.StringComparer.OrdinalIgnoreCase)
         {
-            ["goalkeeper"]    = 0,
-            ["вр"]            = 0,
-            ["right_back"]    = 1,
-            ["пз"]            = 1,
-            ["center_back"]   = 2,
-            ["цз"]            = 2,
-            ["left_back"]     = 3,
-            ["лз"]            = 3,
-            ["defensive_mid"] = 4,
-            ["цоп"]           = 4,
-            ["central_mid"]   = 5,
-            ["цп"]            = 5,
-            ["right_mid"]     = 6,
-            ["пп"]            = 6,
-            ["left_mid"]      = 7,
-            ["лп"]            = 7,
-            ["att_mid"]       = 8,
-            ["пфа"]           = 8,
-            ["center_fwd"]    = 9,
-            ["цфд"]           = 9,
-            ["right_wing"]    = 10,
-            ["фрв"]           = 10,
-            ["left_wing"]     = 11,
-            ["лфа"]           = 11,
+            ["ВРТ"] = 0,   // Вратарь
+            ["ПЗ"]  = 1,   // Правый защитник
+            ["ПФЗ"] = 2,   // Правый фланговый защитник
+            ["ПЦЗ"] = 3,   // Правый центральный защитник
+            ["ЦЗ"]  = 4,   // Центральный защитник
+            ["ЛЦЗ"] = 5,   // Левый центральный защитник
+            ["ЛЗ"]  = 6,   // Левый защитник
+            ["ЛФЗ"] = 7,   // Левый фланговый защитник
+            ["ЦОП"] = 8,   // Опорный полузащитник
+            ["ЦП"]  = 9,   // Центральный полузащитник
+            ["ЦАП"] = 10,  // Центральный атакующий полузащитник
+            ["ПП"]  = 11,  // Правый полузащитник
+            ["ПАП"] = 12,  // Правый атакующий полузащитник
+            ["ПФА"] = 13,  // Правый фланговый атакующий (вингер)
+            ["ЦФД"] = 14,  // Центрфорвард
+            ["ФРВ"] = 15,  // Форвард
+            ["ЛФА"] = 16,  // Левый фланговый атакующий (вингер)
         };
 
         private List<PlayerListItem> _allPlayers = new();
@@ -109,7 +102,7 @@ namespace FootballClubIS.ViewModels
             {
                 sorted = _allPlayers.OrderBy(p =>
                 {
-                    var key = p.PositionGroup?.ToLowerInvariant() ?? "";
+                    var key = p.PositionCode ?? "";
                     return PositionOrder.TryGetValue(key, out var order) ? order : 99;
                 }).ThenBy(p => p.FullName);
             }

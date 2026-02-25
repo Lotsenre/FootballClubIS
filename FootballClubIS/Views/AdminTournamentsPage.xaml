@@ -6,6 +6,7 @@
         <Grid Visibility="{Binding IsLoading, Converter={StaticResource InverseBoolToVisibility}}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
@@ -31,7 +32,16 @@
                 </Button>
             </Grid>
 
-            <Border Grid.Row="1" Margin="16,0,16,12"
+            <!-- Tournament type filter -->
+            <ComboBox Grid.Row="1" Margin="16,0,16,8"
+                      ItemsSource="{Binding TypeFilters}"
+                      SelectedItem="{Binding SelectedType}"
+                      DisplayMemberPath="Name"
+                      Padding="8,6" FontSize="13"
+                      BorderBrush="#C8E6C9" BorderThickness="1"
+                      Width="200" HorizontalAlignment="Left"/>
+
+            <Border Grid.Row="2" Margin="16,0,16,12"
                     BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="6">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -46,11 +56,13 @@
                                 <ColumnDefinition Width="100"/>
                                 <ColumnDefinition Width="160"/>
                                 <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="Название"  Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="1" Text="Тип"       Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="2" Text="Сезон"     Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="3" Text="Команды"   Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Column="4" Text=""           Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Grid>
                     </Border>
 
@@ -74,11 +86,31 @@
                                             <ColumnDefinition Width="100"/>
                                             <ColumnDefinition Width="160"/>
                                             <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding Name}"       FontSize="12" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding Type}"       FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding TypeDisplay}" FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="2" Text="{Binding Season}"     FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="3" Text="{Binding TeamsCount}" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                        <Button Grid.Column="4" Content="Изменить"
+                                                FontSize="11" Padding="6,3"
+                                                Background="#FF9800" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.EditTournamentCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                            CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="#F57C00"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

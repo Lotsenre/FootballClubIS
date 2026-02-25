@@ -46,11 +46,13 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="160"/>
                                 <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="80"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="ID"      Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="1" Text="Название" Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="2" Text="Город"   Foreground="White" FontWeight="Bold" FontSize="12"/>
-                            <TextBlock Grid.Column="3" Text="Страна"  Foreground="White" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="3" Text="Стадион"  Foreground="White" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="4" Text=""         Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Grid>
                     </Border>
 
@@ -74,11 +76,31 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="160"/>
                                             <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="80"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding Id}"      FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Name}"    FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="2" Text="{Binding City}"    FontSize="12" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="3" Text="{Binding Country}" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Stadium}" FontSize="12" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="4" Content="Изменить"
+                                                FontSize="11" Padding="6,3"
+                                                Background="#FF9800" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.EditClubCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                            CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="#F57C00"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

@@ -1,59 +1,111 @@
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using FootballClubIS.Helpers;
 using FootballClubIS.Services;
+using FootballClubIS.Views;
 
 namespace FootballClubIS.ViewModels.Admin
 {
+    public class TournamentFilterItem
+    {
+        public int? TournamentSeasonId { get; set; }
+        public string Name { get; set; } = "";
+        public override string ToString() => Name;
+    }
+
     public class AdminMatchesViewModel : BaseViewModel
     {
-        private bool           _isLoading = true;
+        private bool _isLoading = true;
         private AdminMatchItem? _selectedMatch;
-        private string         _filterText = "";
+        private TournamentFilterItem? _selectedTournament;
 
-        public bool           IsLoading    { get => _isLoading;    set => SetProperty(ref _isLoading,    value); }
-        public string         FilterText   { get => _filterText;   set { SetProperty(ref _filterText, value); ApplyFilter(); } }
+        public bool IsLoading { get => _isLoading; set => SetProperty(ref _isLoading, value); }
         public AdminMatchItem? SelectedMatch { get => _selectedMatch; set => SetProperty(ref _selectedMatch, value); }
 
-        public ObservableCollection<AdminMatchItem> Matches         { get; } = new();
-        public ObservableCollection<AdminMatchItem> FilteredMatches { get; } = new();
+        public TournamentFilterItem? SelectedTournament
+        {
+            get => _selectedTournament;
+            set
+            {
+                SetProperty(ref _selectedTournament, value);
+                _ = LoadMatchesAsync();
+            }
+        }
+
+        public ObservableCollection<TournamentFilterItem> TournamentFilters { get; } = new();
+        public ObservableCollection<AdminMatchItem> Matches { get; } = new();
 
         public ICommand RefreshCommand { get; }
+        public ICommand EditMatchCommand { get; }
+        public ICommand MatchStatsCommand { get; }
 
         public AdminMatchesViewModel()
         {
             RefreshCommand = new RelayCommand(async _ => await LoadAsync());
+            EditMatchCommand = new RelayCommand(async p => await EditMatchAsync(p as AdminMatchItem));
+            MatchStatsCommand = new RelayCommand(p => OpenMatchStats(p as AdminMatchItem));
+        }
+
+        private void OpenMatchStats(AdminMatchItem? match)
+        {
+            if (match == null) return;
+            var title = $"{match.HomeTeam} vs {match.AwayTeam} ({match.DateDisplay})";
+            var dlg = new MatchStatsDialog(match.Id, title);
+            dlg.ShowDialog();
+        }
+
+        private async Task EditMatchAsync(AdminMatchItem? match)
+        {
+            if (match == null) return;
+            var header = $"{match.HomeTeam} vs {match.AwayTeam} ({match.DateDisplay})";
+            var dlg = new EditMatchDialog(header, match.Status, match.HomeScore, match.AwayScore);
+            if (dlg.ShowDialog() == true)
+            {
+                try
+                {
+                    await AdminService.UpdateMatchAsync(match.Id, dlg.SelectedStatus, dlg.HomeScore, dlg.AwayScore);
+                    await LoadMatchesAsync();
+                }
+                catch (System.Exception ex)
+                {
+                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
 
         public async Task LoadAsync()
         {
             IsLoading = true;
+            TournamentFilters.Clear();
             Matches.Clear();
-            FilteredMatches.Clear();
             try
             {
-                var list = await AdminService.GetMatchesAsync();
-                foreach (var m in list) Matches.Add(m);
-                ApplyFilter();
+                TournamentFilters.Add(new TournamentFilterItem { TournamentSeasonId = null, Name = "Все турниры" });
+                var tournaments = await AdminService.GetTournamentsAsync();
+                foreach (var t in tournaments)
+                    TournamentFilters.Add(new TournamentFilterItem { TournamentSeasonId = t.Id, Name = $"{t.Name} ({t.Season})" });
+
+                _selectedTournament = TournamentFilters[0];
+                OnPropertyChanged(nameof(SelectedTournament));
+
+                await LoadMatchesAsync();
             }
             catch { }
             finally { IsLoading = false; }
         }
 
-        private void ApplyFilter()
+        private async Task LoadMatchesAsync()
         {
-            FilteredMatches.Clear();
-            var q = _filterText.Trim().ToLowerInvariant();
-            foreach (var m in Matches)
+            Matches.Clear();
+            try
             {
-                if (string.IsNullOrEmpty(q)
-                    || m.HomeTeam.ToLowerInvariant().Contains(q)
-                    || m.AwayTeam.ToLowerInvariant().Contains(q)
-                    || (m.Competition ?? "").ToLowerInvariant().Contains(q))
-                    FilteredMatches.Add(m);
+                var list = await AdminService.GetMatchesAsync(_selectedTournament?.TournamentSeasonId);
+                foreach (var m in list) Matches.Add(m);
             }
+            catch { }
         }
     }
 }

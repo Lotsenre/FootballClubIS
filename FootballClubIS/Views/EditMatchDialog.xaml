@@ -1,0 +1,43 @@
+<Window x:Class="FootballClubIS.Views.EditMatchDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактировать матч"
+        Width="400" Height="340"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <TextBlock x:Name="MatchHeader" FontSize="14" FontWeight="Bold"
+                   Foreground="#1B5E20" Margin="0,0,0,16" TextWrapping="Wrap"/>
+
+        <!-- Status -->
+        <TextBlock Text="Статус матча" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+        <ComboBox x:Name="StatusCombo" Margin="0,0,0,12" Height="32" FontSize="13">
+            <ComboBoxItem Content="Запланирован" Tag="planned"/>
+            <ComboBoxItem Content="Идёт" Tag="in_progress"/>
+            <ComboBoxItem Content="Завершён" Tag="finished"/>
+        </ComboBox>
+
+        <!-- Score -->
+        <TextBlock Text="Счёт" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBox x:Name="HomeScoreBox" Width="60" Height="32" FontSize="14"
+                     HorizontalContentAlignment="Center" BorderBrush="#C8E6C9"/>
+            <TextBlock Text=" : " FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0"/>
+            <TextBox x:Name="AwayScoreBox" Width="60" Height="32" FontSize="14"
+                     HorizontalContentAlignment="Center" BorderBrush="#C8E6C9"/>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Click="Cancel_Click"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8"
+                    Cursor="Hand" FontSize="13" Margin="0,0,8,0"/>
+            <Button Content="Сохранить" Click="Save_Click"
+                    Background="#4CAF50" Foreground="White"
+                    BorderThickness="0" Padding="14,8"
+                    Cursor="Hand" FontSize="13"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

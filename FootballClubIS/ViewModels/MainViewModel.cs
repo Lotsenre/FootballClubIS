@@ -65,6 +65,8 @@ namespace FootballClubIS.ViewModels
         public ICommand MinimizeCommand        { get; }
         public ICommand MaximizeCommand        { get; }
 
+        public string? ExitIconPath => Services.ImagePathHelper.Resolve("exit-negate.png");
+
         /// <summary>Raised when the user requests logout — MainWindow subscribes and performs the navigation.</summary>
         public event Action? LogoutRequested;
 
@@ -235,43 +237,48 @@ namespace FootballClubIS.ViewModels
         {
             "player" => new List<NavItem>
             {
-                new() { Label = "Профиль",    Icon = "\uE77B", Factory = () => new PlayerProfileViewModel()   },
-                new() { Label = "Тренировки", Icon = "\uECA3", Factory = () => new PlayerTrainingsViewModel() },
-                new() { Label = "Матчи",      Icon = "\uE7C8", Factory = () => new PlayerMatchesViewModel()   },
-                new() { Label = "Турниры",    Icon = "\uE7BF", Factory = () => new TournamentsViewModel()     },
-                new() { Label = "Контракт",   Icon = "\uE8A1", Factory = () => new PlayerContractViewModel()  }
+                new() { Label = "Профиль",    IconPath = ResolveIcon("free-icon-user-17847714-negate.png"),   Factory = () => new PlayerProfileViewModel()   },
+                new() { Label = "Тренировки", IconPath = ResolveIcon("crossfit-negate.png"),                  Factory = () => new PlayerTrainingsViewModel() },
+                new() { Label = "Матчи",      IconPath = ResolveIcon("football-negate.png"),                  Factory = () => new PlayerMatchesViewModel()   },
+                new() { Label = "Турниры",    IconPath = ResolveIcon("trophy-negate.png"),                    Factory = () => new TournamentsViewModel()     },
+                new() { Label = "Контракт",   IconPath = ResolveIcon("contract-negate.png"),                  Factory = () => new PlayerContractViewModel()  }
             },
             "coach" => new List<NavItem>
             {
-                new() { Label = "Профиль",    Icon = "\uE77B", Factory = () => new CoachProfileViewModel()   },
-                new() { Label = "Тренировки", Icon = "\uECA3", Factory = () => new CoachTrainingsViewModel() },
-                new() { Label = "Матчи",      Icon = "\uE7C8", Factory = () => new CoachMatchesViewModel()   },
-                new() { Label = "Игроки",     Icon = "\uE716", Factory = () => new CoachPlayersViewModel()   },
-                new() { Label = "Турниры",    Icon = "\uE7BF", Factory = () => new TournamentsViewModel()    },
-                new() { Label = "Контракт",   Icon = "\uE8A1", Factory = () => new CoachContractViewModel()  }
+                new() { Label = "Профиль",    IconPath = ResolveIcon("free-icon-user-17847714-negate.png"),   Factory = () => new CoachProfileViewModel()   },
+                new() { Label = "Тренировки", IconPath = ResolveIcon("crossfit-negate.png"),                  Factory = () => new CoachTrainingsViewModel() },
+                new() { Label = "Матчи",      IconPath = ResolveIcon("football-negate.png"),                  Factory = () => new CoachMatchesViewModel()   },
+                new() { Label = "Игроки",     IconPath = ResolveIcon("icons8-тактика-100-negate.png"),        Factory = () => new CoachPlayersViewModel()   },
+                new() { Label = "Турниры",    IconPath = ResolveIcon("trophy-negate.png"),                    Factory = () => new TournamentsViewModel()    },
+                new() { Label = "Контракт",   IconPath = ResolveIcon("contract-negate.png"),                  Factory = () => new CoachContractViewModel()  }
             },
             "finance" => new List<NavItem>
             {
-                new() { Label = "Бюджет",         Icon = "\uE81E", Factory = () => new Finance.FinanceDashboardViewModel()   },
-                new() { Label = "Контракты игр.",  Icon = "\uE8A1", Factory = () => new Finance.FinanceContractsViewModel(Finance.FinanceContractsViewModel.ContractType.Player) },
-                new() { Label = "Контракты тр.",   Icon = "\uE8A1", Factory = () => new Finance.FinanceContractsViewModel(Finance.FinanceContractsViewModel.ContractType.Coach)  },
-                new() { Label = "Зарплаты",        Icon = "\uE8C7", Factory = () => new Finance.FinanceSalaryViewModel()      },
-                new() { Label = "Стоимость",       Icon = "\uE8D2", Factory = () => new Finance.FinanceTransferValueViewModel()},
-                new() { Label = "Отчёты",          Icon = "\uE9F9", Factory = () => new Finance.FinanceReportsViewModel()     }
+                new() { Label = "Бюджет",         IconPath = ResolveIcon("icons8-панель-управления-100-negate.png"),          Factory = () => new Finance.FinanceDashboardViewModel()   },
+                new() { Label = "Контракты игр.",  IconPath = ResolveIcon("contract-negate.png"),                              Factory = () => new Finance.FinanceContractsViewModel(Finance.FinanceContractsViewModel.ContractType.Player) },
+                new() { Label = "Контракты тр.",   IconPath = ResolveIcon("contract-negate.png"),                              Factory = () => new Finance.FinanceContractsViewModel(Finance.FinanceContractsViewModel.ContractType.Coach)  },
+                new() { Label = "Зарплаты",        IconPath = ResolveIcon("salary_12302384-negate.png"),                       Factory = () => new Finance.FinanceSalaryViewModel()      },
+                new() { Label = "Стоимость",       IconPath = ResolveIcon("transaction_11981507-negate.png"),                  Factory = () => new Finance.FinanceTransferValueViewModel()},
+                new() { Label = "Отчёты",          IconPath = ResolveIcon("icons8-бизнес-отчет-50-negate.png"),                Factory = () => new Finance.FinanceReportsViewModel()     }
             },
             "admin" => new List<NavItem>
             {
-                new() { Label = "Обзор системы",  Icon = "\uE81E", Factory = () => new Admin.AdminDashboardViewModel()   },
-                new() { Label = "Пользователи",   Icon = "\uE77B", Factory = () => new Admin.AdminUsersViewModel()       },
-                new() { Label = "Матчи",          Icon = "\uE7C8", Factory = () => new Admin.AdminMatchesViewModel()     },
-                new() { Label = "Турниры",        Icon = "\uE7BF", Factory = () => new Admin.AdminTournamentsViewModel() },
-                new() { Label = "Игроки",         Icon = "\uE716", Factory = () => new Admin.AdminPlayersViewModel()     },
-                new() { Label = "Справочники",    Icon = "\uE8FD", Factory = () => new Admin.AdminReferenceViewModel()   }
+                new() { Label = "Обзор системы",  IconPath = ResolveIcon("icons8-панель-управления-100-negate.png"),          Factory = () => new Admin.AdminDashboardViewModel()   },
+                new() { Label = "Пользователи",   IconPath = ResolveIcon("icons8-руководство-пользователя-100-negate.png"),   Factory = () => new Admin.AdminUsersViewModel()       },
+                new() { Label = "Матчи",          IconPath = ResolveIcon("football-negate.png"),                              Factory = () => new Admin.AdminMatchesViewModel()     },
+                new() { Label = "Турниры",        IconPath = ResolveIcon("trophy-negate.png"),                                Factory = () => new Admin.AdminTournamentsViewModel() },
+                new() { Label = "Игроки",         IconPath = ResolveIcon("icons8-тактика-100-negate.png"),                    Factory = () => new Admin.AdminPlayersViewModel()     },
+                new() { Label = "Справочники",    IconPath = ResolveIcon("icons8-управление-коммерческим-развитием-90-negate.png"), Factory = () => new Admin.AdminReferenceViewModel()   }
             },
             _ => new List<NavItem>
             {
-                new() { Label = "Профиль", Icon = "\uE77B", Factory = () => new PlayerProfileViewModel() }
+                new() { Label = "Профиль", IconPath = ResolveIcon("free-icon-user-17847714-negate.png"), Factory = () => new PlayerProfileViewModel() }
             }
         };
+
+        private static string? ResolveIcon(string fileName)
+        {
+            return Services.ImagePathHelper.Resolve(fileName);
+        }
     }
 }

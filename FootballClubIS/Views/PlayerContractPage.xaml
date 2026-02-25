@@ -51,11 +51,15 @@
                                 <Button Grid.Column="1"
                                         Content="Просмотр"
                                         Style="{StaticResource ContractActionButton}"
+                                        Command="{Binding DataContext.ViewContractCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
                                         Margin="0,0,8,0"/>
 
                                 <Button Grid.Column="2"
                                         Content="Экспорт в PDF"
-                                        Style="{StaticResource ContractActionButton}"/>
+                                        Style="{StaticResource ContractActionButton}"
+                                        Command="{Binding DataContext.ExportPdfCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"/>
                             </Grid>
                         </Border>
                     </DataTemplate>

@@ -78,7 +78,9 @@ namespace FootballClubIS.ViewModels
             {
                 var dots = await PlayerDataService.GetPlayerTrainingDotsAsync(
                     _playerId, _currentYear, _currentMonth);
-                BuildCalendar(dots);
+                var matches = await PlayerDataService.GetPlayerMatchScheduleAsync(
+                    _playerId, _currentYear, _currentMonth);
+                BuildCalendar(dots, matches);
             }
             finally
             {
@@ -86,7 +88,9 @@ namespace FootballClubIS.ViewModels
             }
         }
 
-        private void BuildCalendar(List<(DateTime Date, string TypeColor, string TimeColor)> dots)
+        private void BuildCalendar(
+            List<(DateTime Date, string TypeColor, string TimeColor)> dots,
+            List<(DateTime Date, string? OpponentLogoPath)> matches)
         {
             var days = new ObservableCollection<CalendarDay>();
             var firstDay = new DateTime(_currentYear, _currentMonth, 1);
@@ -113,6 +117,11 @@ namespace FootballClubIS.ViewModels
                         cell.TrainingColors.Add(tc);
                         cell.TrainingColors.Add(toc);
                     }
+                }
+                foreach (var (md, logo) in matches)
+                {
+                    if (md.Date == date.Date)
+                        cell.MatchLogoPath = logo;
                 }
                 days.Add(cell);
             }

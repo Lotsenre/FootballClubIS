@@ -1,0 +1,80 @@
+<Window x:Class="FootballClubIS.Views.MatchStatsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Статистика матча"
+        Width="550" Height="600"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        ResizeMode="CanResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Goals section -->
+        <TextBlock Grid.Row="0" Text="Голы" FontSize="16" FontWeight="Bold" Foreground="#1B5E20" Margin="0,0,0,8"/>
+        <Border Grid.Row="1" BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="4" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ListBox x:Name="GoalsList" Grid.Row="0" BorderThickness="0" Background="Transparent"
+                         DisplayMemberPath="Display" FontSize="12"/>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="4">
+                    <ComboBox x:Name="GoalScorerCombo" Width="140" FontSize="11" Margin="0,0,4,0"
+                              DisplayMemberPath="FullName"/>
+                    <ComboBox x:Name="GoalAssistCombo" Width="140" FontSize="11" Margin="0,0,4,0"
+                              DisplayMemberPath="FullName"/>
+                    <TextBox x:Name="GoalMinuteBox" Width="40" FontSize="11" HorizontalContentAlignment="Center"
+                             BorderBrush="#C8E6C9"/>
+                    <Button Content="+" Click="AddGoal_Click" Width="28" Height="28" Margin="4,0,0,0"
+                            Background="#4CAF50" Foreground="White" BorderThickness="0" FontSize="14"
+                            FontWeight="Bold" Cursor="Hand"/>
+                    <Button Content="X" Click="DeleteGoal_Click" Width="28" Height="28" Margin="4,0,0,0"
+                            Background="#F44336" Foreground="White" BorderThickness="0" FontSize="12"
+                            FontWeight="Bold" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Cards section -->
+        <TextBlock Grid.Row="2" Text="Карточки" FontSize="16" FontWeight="Bold" Foreground="#1B5E20" Margin="0,8,0,8"/>
+        <Border Grid.Row="3" BorderBrush="#C8E6C9" BorderThickness="1" CornerRadius="4" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ListBox x:Name="CardsList" Grid.Row="0" BorderThickness="0" Background="Transparent"
+                         DisplayMemberPath="Display" FontSize="12"/>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="4">
+                    <ComboBox x:Name="CardPlayerCombo" Width="160" FontSize="11" Margin="0,0,4,0"
+                              DisplayMemberPath="FullName"/>
+                    <ComboBox x:Name="CardTypeCombo" Width="100" FontSize="11" Margin="0,0,4,0">
+                        <ComboBoxItem Content="Жёлтая" Tag="yellow"/>
+                        <ComboBoxItem Content="Красная" Tag="red"/>
+                    </ComboBox>
+                    <TextBox x:Name="CardMinuteBox" Width="40" FontSize="11" HorizontalContentAlignment="Center"
+                             BorderBrush="#C8E6C9"/>
+                    <Button Content="+" Click="AddCard_Click" Width="28" Height="28" Margin="4,0,0,0"
+                            Background="#4CAF50" Foreground="White" BorderThickness="0" FontSize="14"
+                            FontWeight="Bold" Cursor="Hand"/>
+                    <Button Content="X" Click="DeleteCard_Click" Width="28" Height="28" Margin="4,0,0,0"
+                            Background="#F44336" Foreground="White" BorderThickness="0" FontSize="12"
+                            FontWeight="Bold" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Button Grid.Row="4" Content="Закрыть" Click="Close_Click"
+                HorizontalAlignment="Right"
+                Background="#E0E0E0" Foreground="#333"
+                BorderThickness="0" Padding="14,8"
+                Cursor="Hand" FontSize="13"/>
+    </Grid>
+</Window>

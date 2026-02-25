@@ -54,6 +54,10 @@ WHERE pl.user_id = @userId";
                 await using var reader = await cmd.ExecuteReaderAsync();
                 if (await reader.ReadAsync())
                 {
+                    var rawPhoto    = reader.IsDBNull(reader.GetOrdinal("photo_path"))     ? null : reader.GetString(reader.GetOrdinal("photo_path"));
+                    var rawLogo     = reader.IsDBNull(reader.GetOrdinal("club_logo_path")) ? null : reader.GetString(reader.GetOrdinal("club_logo_path"));
+                    var nationality = reader.IsDBNull(reader.GetOrdinal("nationality"))    ? null : reader.GetString(reader.GetOrdinal("nationality"));
+
                     info = new PlayerInfo
                     {
                         PlayerId       = reader.GetInt32(reader.GetOrdinal("player_id")),
@@ -66,8 +70,8 @@ WHERE pl.user_id = @userId";
                         MiddleName     = reader.IsDBNull(reader.GetOrdinal("middle_name"))   ? null : reader.GetString(reader.GetOrdinal("middle_name")),
                         BirthDate      = reader.IsDBNull(reader.GetOrdinal("birth_date"))    ? null : reader.GetDateTime(reader.GetOrdinal("birth_date")),
                         PlaceOfBirth   = reader.IsDBNull(reader.GetOrdinal("place_of_birth"))? null : reader.GetString(reader.GetOrdinal("place_of_birth")),
-                        Nationality    = reader.IsDBNull(reader.GetOrdinal("nationality"))   ? null : reader.GetString(reader.GetOrdinal("nationality")),
-                        PhotoPath      = reader.IsDBNull(reader.GetOrdinal("photo_path"))    ? null : reader.GetString(reader.GetOrdinal("photo_path")),
+                        Nationality    = nationality,
+                        PhotoPath      = ImagePathHelper.Resolve(rawPhoto),
                         Achievements   = reader.IsDBNull(reader.GetOrdinal("achievements"))  ? null : reader.GetString(reader.GetOrdinal("achievements")),
                         AgentName      = reader.IsDBNull(reader.GetOrdinal("agent_name"))    ? null : reader.GetString(reader.GetOrdinal("agent_name")),
                         ShirtNumber    = reader.IsDBNull(reader.GetOrdinal("shirt_number"))  ? null : reader.GetInt32(reader.GetOrdinal("shirt_number")),
@@ -77,7 +81,8 @@ WHERE pl.user_id = @userId";
                         ContractEndDate= reader.IsDBNull(reader.GetOrdinal("contract_end_date")) ? null : reader.GetDateTime(reader.GetOrdinal("contract_end_date")),
                         Salary         = reader.IsDBNull(reader.GetOrdinal("salary"))        ? null : reader.GetDecimal(reader.GetOrdinal("salary")),
                         ClubName       = reader.IsDBNull(reader.GetOrdinal("club_name"))     ? null : reader.GetString(reader.GetOrdinal("club_name")),
-                        ClubLogoPath   = reader.IsDBNull(reader.GetOrdinal("club_logo_path"))? null : reader.GetString(reader.GetOrdinal("club_logo_path"))
+                        ClubLogoPath   = ImagePathHelper.Resolve(rawLogo),
+                        NationalityFlagPath = ImagePathHelper.ResolveFlag(nationality)
                     };
                 }
             }
@@ -194,6 +199,10 @@ WHERE pl.id = @pid";
                 await using var reader = await cmd.ExecuteReaderAsync();
                 if (await reader.ReadAsync())
                 {
+                    var rawPhoto2    = reader.IsDBNull(reader.GetOrdinal("photo_path"))     ? null : reader.GetString(reader.GetOrdinal("photo_path"));
+                    var rawLogo2     = reader.IsDBNull(reader.GetOrdinal("club_logo_path")) ? null : reader.GetString(reader.GetOrdinal("club_logo_path"));
+                    var nationality2 = reader.IsDBNull(reader.GetOrdinal("nationality"))    ? null : reader.GetString(reader.GetOrdinal("nationality"));
+
                     info = new PlayerInfo
                     {
                         PlayerId          = reader.GetInt32(reader.GetOrdinal("player_id")),
@@ -206,8 +215,8 @@ WHERE pl.id = @pid";
                         MiddleName        = reader.IsDBNull(reader.GetOrdinal("middle_name"))      ? null : reader.GetString(reader.GetOrdinal("middle_name")),
                         BirthDate         = reader.IsDBNull(reader.GetOrdinal("birth_date"))       ? null : reader.GetDateTime(reader.GetOrdinal("birth_date")),
                         PlaceOfBirth      = reader.IsDBNull(reader.GetOrdinal("place_of_birth"))   ? null : reader.GetString(reader.GetOrdinal("place_of_birth")),
-                        Nationality       = reader.IsDBNull(reader.GetOrdinal("nationality"))      ? null : reader.GetString(reader.GetOrdinal("nationality")),
-                        PhotoPath         = reader.IsDBNull(reader.GetOrdinal("photo_path"))       ? null : reader.GetString(reader.GetOrdinal("photo_path")),
+                        Nationality       = nationality2,
+                        PhotoPath         = ImagePathHelper.Resolve(rawPhoto2),
                         Achievements      = reader.IsDBNull(reader.GetOrdinal("achievements"))     ? null : reader.GetString(reader.GetOrdinal("achievements")),
                         AgentName         = reader.IsDBNull(reader.GetOrdinal("agent_name"))       ? null : reader.GetString(reader.GetOrdinal("agent_name")),
                         ShirtNumber       = reader.IsDBNull(reader.GetOrdinal("shirt_number"))     ? null : reader.GetInt32(reader.GetOrdinal("shirt_number")),
@@ -217,7 +226,8 @@ WHERE pl.id = @pid";
                         ContractEndDate   = reader.IsDBNull(reader.GetOrdinal("contract_end_date")) ? null : reader.GetDateTime(reader.GetOrdinal("contract_end_date")),
                         Salary            = reader.IsDBNull(reader.GetOrdinal("salary"))           ? null : reader.GetDecimal(reader.GetOrdinal("salary")),
                         ClubName          = reader.IsDBNull(reader.GetOrdinal("club_name"))        ? null : reader.GetString(reader.GetOrdinal("club_name")),
-                        ClubLogoPath      = reader.IsDBNull(reader.GetOrdinal("club_logo_path"))   ? null : reader.GetString(reader.GetOrdinal("club_logo_path"))
+                        ClubLogoPath      = ImagePathHelper.Resolve(rawLogo2),
+                        NationalityFlagPath = ImagePathHelper.ResolveFlag(nationality2)
                     };
                 }
             }
@@ -293,12 +303,13 @@ SELECT
     m.status::text,
     m.home_score,
     m.away_score,
-    comp.name AS competition_name
+    t.name AS competition_name
 FROM match_lineups ml
 JOIN matches m ON m.id = ml.match_id
 JOIN clubs ch ON ch.id = m.home_club_id
 JOIN clubs ca ON ca.id = m.away_club_id
-LEFT JOIN competitions comp ON comp.id = m.competition_id
+LEFT JOIN tournament_seasons ts ON ts.id = m.tournament_season_id
+LEFT JOIN tournaments t ON t.id = ts.tournament_id
 WHERE ml.player_id = @pid
 ORDER BY m.match_date DESC";
 
@@ -313,9 +324,9 @@ ORDER BY m.match_date DESC";
                     HomeClubId  = reader.GetInt32(1),
                     AwayClubId  = reader.GetInt32(2),
                     HomeTeam    = reader.GetString(3),
-                    HomeLogo    = reader.IsDBNull(4) ? null : reader.GetString(4),
+                    HomeLogo    = ImagePathHelper.Resolve(reader.IsDBNull(4) ? null : reader.GetString(4)),
                     AwayTeam    = reader.GetString(5),
-                    AwayLogo    = reader.IsDBNull(6) ? null : reader.GetString(6),
+                    AwayLogo    = ImagePathHelper.Resolve(reader.IsDBNull(6) ? null : reader.GetString(6)),
                     MatchDate   = reader.GetDateTime(7),
                     Status      = reader.GetString(8),
                     HomeScore   = reader.IsDBNull(9)  ? null : reader.GetInt32(9),
@@ -354,6 +365,39 @@ ORDER BY t.training_date";
                 var tod  = r.GetString(2);
                 result.Add((date, TrainingHelper.TypeColor(type), TrainingHelper.TimeColor(tod)));
             }
+            return result;
+        }
+
+        public static async Task<List<(DateTime Date, string? OpponentLogoPath)>>
+            GetPlayerMatchScheduleAsync(int playerId, int year, int month)
+        {
+            var result = new List<(DateTime, string?)>();
+            await using var conn = DatabaseService.GetConnection();
+            await conn.OpenAsync();
+
+            const string sql = @"
+SELECT m.match_date,
+       CASE WHEN m.home_club_id = pc.club_id THEN ca.logo_path ELSE ch.logo_path END AS opponent_logo
+FROM matches m
+JOIN clubs ch ON ch.id = m.home_club_id
+JOIN clubs ca ON ca.id = m.away_club_id
+JOIN player_contracts pc ON pc.player_id = @pid AND pc.is_active = TRUE
+WHERE (m.home_club_id = pc.club_id OR m.away_club_id = pc.club_id)
+  AND EXTRACT(YEAR  FROM m.match_date) = @year
+  AND EXTRACT(MONTH FROM m.match_date) = @month
+ORDER BY m.match_date";
+
+            try
+            {
+                await using var cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("pid", playerId);
+                cmd.Parameters.AddWithValue("year", year);
+                cmd.Parameters.AddWithValue("month", month);
+                await using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    result.Add((r.GetDateTime(0), ImagePathHelper.Resolve(r.IsDBNull(1) ? null : r.GetString(1))));
+            }
+            catch { }
             return result;
         }
 

@@ -27,6 +27,11 @@ namespace FootballClubIS.Models
 
         /// <summary>Hex color strings for each training dot on this day.</summary>
         public List<string> TrainingColors { get; set; } = new();
+
+        /// <summary>Opponent logo path for match day (null if no match).</summary>
+        public string? MatchLogoPath { get; set; }
+
+        public bool HasMatch => MatchLogoPath != null;
     }
 
     public class LegendItem

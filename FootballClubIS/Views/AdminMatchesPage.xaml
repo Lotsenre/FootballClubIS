@@ -32,12 +32,13 @@
                 </Button>
             </Grid>
 
-            <!-- Search filter -->
-            <TextBox Grid.Row="1" Margin="16,0,16,8"
-                     Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"
-                     Tag="Поиск по команде или турниру..."
-                     Padding="8,6" FontSize="13"
-                     BorderBrush="#C8E6C9" BorderThickness="1"/>
+            <!-- Tournament filter -->
+            <ComboBox Grid.Row="1" Margin="16,0,16,8"
+                      ItemsSource="{Binding TournamentFilters}"
+                      SelectedItem="{Binding SelectedTournament}"
+                      DisplayMemberPath="Name"
+                      Padding="8,6" FontSize="13"
+                      BorderBrush="#C8E6C9" BorderThickness="1"/>
 
             <!-- Matches table -->
             <Border Grid.Row="2" Margin="16,0,16,12"
@@ -55,7 +56,9 @@
                                 <ColumnDefinition Width="60"/>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="90"/>
-                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="80"/>
                                 <ColumnDefinition Width="90"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="Хозяева"   Foreground="White" FontWeight="Bold" FontSize="12"/>
@@ -64,11 +67,13 @@
                             <TextBlock Grid.Column="3" Text="Дата"      Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="4" Text="Турнир"    Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="5" Text="Статус"    Foreground="White" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="6" Text=""           Foreground="White" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="7" Text=""           Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Grid>
                     </Border>
 
                     <ListBox Grid.Row="1"
-                             ItemsSource="{Binding FilteredMatches}"
+                             ItemsSource="{Binding Matches}"
                              SelectedItem="{Binding SelectedMatch}"
                              BorderThickness="0"
                              Background="Transparent">
@@ -87,7 +92,9 @@
                                             <ColumnDefinition Width="60"/>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="90"/>
-                                            <ColumnDefinition Width="140"/>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="80"/>
                                             <ColumnDefinition Width="90"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding HomeTeam}"     FontSize="12" VerticalAlignment="Center"/>
@@ -95,7 +102,45 @@
                                         <TextBlock Grid.Column="2" Text="{Binding AwayTeam}"     FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="3" Text="{Binding DateDisplay}"  FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="4" Text="{Binding Competition}"  FontSize="12" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="5" Text="{Binding Status}"       FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="5" Text="{Binding StatusDisplay}" FontSize="12" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="6" Content="Изменить"
+                                                FontSize="11" Padding="6,3"
+                                                Background="#FF9800" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.EditMatchCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                            CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="#F57C00"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Grid.Column="7" Content="Статистика"
+                                                FontSize="11" Padding="6,3"
+                                                Background="#2196F3" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.MatchStatsCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                            CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="#1976D2"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

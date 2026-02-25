@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using FootballClubIS.Models;
@@ -10,7 +10,6 @@ namespace FootballClubIS.Services
     {
         public decimal TotalBalance { get; set; }
         public decimal PayrollMonthly { get; set; }
-        public decimal TransferBudget { get; set; }
         public List<(string Label, decimal Amount)> ExpenseBreakdown { get; set; } = new();
         public List<(DateTime Date, decimal Income, decimal Expense)> MonthlyFlow { get; set; } = new();
     }
@@ -23,18 +22,16 @@ namespace FootballClubIS.Services
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public decimal? Salary { get; set; }
-        public decimal? AgentFee { get; set; }
         public bool IsActive { get; set; }
 
         public string SalaryDisplay => Salary.HasValue ? $"{Salary:N0} ₽/мес" : "—";
-        public string AgentFeeDisplay => AgentFee.HasValue ? $"{AgentFee:N0} ₽" : "—";
         public string StatusDisplay
         {
             get
             {
                 if (!IsActive) return "Завершён";
                 if (EndDate.HasValue && EndDate.Value < DateTime.Today.AddMonths(3))
-                    return $"Истекает через {(int)(EndDate.Value - DateTime.Today).TotalDays / 30} мес.";
+                    return $"Истекает через {Math.Max(0, (int)(EndDate.Value - DateTime.Today).TotalDays / 30)} мес.";
                 return "Активен";
             }
         }
@@ -50,13 +47,10 @@ namespace FootballClubIS.Services
         public string Role { get; set; } = "";
         public decimal Amount { get; set; }
         public DateTime PaymentDate { get; set; }
-        public string PaymentType { get; set; } = "salary";
-        public bool IsPaid { get; set; }
+        public string? SeasonName { get; set; }
 
         public string AmountDisplay => $"{Amount:N0} ₽";
         public string DateDisplay => PaymentDate.ToString("dd.MM.yyyy");
-        public string TypeDisplay => PaymentType == "bonus" ? "Бонус" : "Оклад";
-        public string StatusDisplay => IsPaid ? "Выплачено" : "Ожидается";
     }
 
     public class PlayerValueItem
@@ -71,79 +65,89 @@ namespace FootballClubIS.Services
     public class SeasonReport
     {
         public string SeasonName { get; set; } = "";
-        public decimal TotalSalaries { get; set; }
-        public decimal TotalBonuses { get; set; }
+        public decimal TotalPlayerSalaries { get; set; }
+        public decimal TotalCoachSalaries { get; set; }
         public decimal TransfersIn { get; set; }
         public decimal TransfersOut { get; set; }
         public int Wins { get; set; }
         public int Draws { get; set; }
         public int Losses { get; set; }
-        public int TablePosition { get; set; }
 
-        public decimal TotalExpenses => TotalSalaries + TotalBonuses + TransfersIn;
-        public decimal TotalExpensesDisplay => TotalExpenses;
-        public string SalariesDisplay => $"{TotalSalaries:N0} ₽";
-        public string BonusesDisplay => $"{TotalBonuses:N0} ₽";
+        public decimal TotalExpenses => TotalPlayerSalaries + TotalCoachSalaries + TransfersIn;
+        public string PlayerSalariesDisplay => $"{TotalPlayerSalaries:N0} ₽";
+        public string CoachSalariesDisplay => $"{TotalCoachSalaries:N0} ₽";
         public string TransfersInDisplay => $"€ {TransfersIn:N0}";
         public string TransfersOutDisplay => $"€ {TransfersOut:N0}";
         public string ResultDisplay => $"{Wins}П / {Draws}Н / {Losses}П";
     }
+
     public static class FinanceService
     {
-        public static async Task<BudgetSummary> GetBudgetSummaryAsync(int clubId)
+        private const int OurClubId = 1; // Локомотив Оскол
+
+        public static async Task<BudgetSummary> GetBudgetSummaryAsync()
         {
             var summary = new BudgetSummary();
             await using var conn = DatabaseService.GetConnection();
             await conn.OpenAsync();
 
+            // Balance from club_budget
             try
             {
                 const string balSql = @"
-SELECT COALESCE(SUM(CASE WHEN transaction_type='income'  THEN amount ELSE 0 END), 0)
-     - COALESCE(SUM(CASE WHEN transaction_type='expense' THEN amount ELSE 0 END), 0) AS balance
+SELECT COALESCE(SUM(CASE WHEN direction='income'  THEN amount ELSE 0 END), 0)
+     - COALESCE(SUM(CASE WHEN direction='expense' THEN amount ELSE 0 END), 0) AS balance
 FROM club_budget WHERE club_id = @cid";
                 await using var cmd = new NpgsqlCommand(balSql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 var val = await cmd.ExecuteScalarAsync();
                 summary.TotalBalance = val is DBNull || val == null ? 0 : Convert.ToDecimal(val);
             }
             catch { }
 
+            // Monthly payroll
             try
             {
                 const string paySql = @"
-SELECT COALESCE(SUM(pc.salary), 0) + COALESCE(SUM(cc.salary), 0)
-FROM (SELECT salary FROM player_contracts WHERE club_id=@cid AND is_active=TRUE) pc,
-     (SELECT salary FROM coach_contracts  WHERE club_id=@cid AND is_active=TRUE) cc";
+SELECT
+    (SELECT COALESCE(SUM(salary), 0) FROM player_contracts WHERE club_id=@cid AND is_active=TRUE) +
+    (SELECT COALESCE(SUM(salary), 0) FROM coach_contracts  WHERE club_id=@cid AND is_active=TRUE)";
                 await using var cmd = new NpgsqlCommand(paySql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 var val = await cmd.ExecuteScalarAsync();
                 summary.PayrollMonthly = val is DBNull || val == null ? 0 : Convert.ToDecimal(val);
             }
             catch { }
 
+            // Expense breakdown by category
             try
             {
-                const string trSql = @"
-SELECT COALESCE(SUM(fee),0) FROM transfers WHERE to_club_id=@cid AND transfer_date >= NOW() - INTERVAL '1 year'";
-                await using var cmd = new NpgsqlCommand(trSql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
-                var val = await cmd.ExecuteScalarAsync();
-                summary.TransferBudget = val is DBNull || val == null ? 0 : Convert.ToDecimal(val);
+                const string catSql = @"
+SELECT bc.name, COALESCE(SUM(cb.amount), 0)
+FROM club_budget cb
+JOIN budget_categories bc ON bc.id = cb.category_id
+WHERE cb.club_id = @cid AND cb.direction = 'expense'
+GROUP BY bc.name ORDER BY SUM(cb.amount) DESC";
+                await using var cmd = new NpgsqlCommand(catSql, conn);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
+                await using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    summary.ExpenseBreakdown.Add((r.GetString(0), Convert.ToDecimal(r.GetValue(1))));
             }
             catch { }
 
+            // Monthly flow
             try
             {
                 const string flowSql = @"
-SELECT DATE_TRUNC('month', transaction_date) AS month,
-       COALESCE(SUM(CASE WHEN transaction_type='income'  THEN amount ELSE 0 END), 0) AS income,
-       COALESCE(SUM(CASE WHEN transaction_type='expense' THEN amount ELSE 0 END), 0) AS expense
+SELECT DATE_TRUNC('month', operation_date) AS month,
+       COALESCE(SUM(CASE WHEN direction='income'  THEN amount ELSE 0 END), 0),
+       COALESCE(SUM(CASE WHEN direction='expense' THEN amount ELSE 0 END), 0)
 FROM club_budget
-WHERE club_id=@cid AND transaction_date >= NOW() - INTERVAL '12 months'
+WHERE club_id=@cid AND operation_date >= NOW() - INTERVAL '12 months'
 GROUP BY month ORDER BY month";
                 await using var cmd = new NpgsqlCommand(flowSql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     summary.MonthlyFlow.Add((r.GetDateTime(0), Convert.ToDecimal(r.GetValue(1)), Convert.ToDecimal(r.GetValue(2))));
@@ -153,7 +157,7 @@ GROUP BY month ORDER BY month";
             return summary;
         }
 
-        public static async Task<List<FinanceContractItem>> GetPlayerContractsAsync(int clubId)
+        public static async Task<List<FinanceContractItem>> GetPlayerContractsAsync()
         {
             var result = new List<FinanceContractItem>();
             await using var conn = DatabaseService.GetConnection();
@@ -162,19 +166,17 @@ GROUP BY month ORDER BY month";
             const string sql = @"
 SELECT pc.id, per.last_name||' '||per.first_name AS full_name,
        pos.full_name AS role,
-       pc.join_date, pc.contract_end_date, pc.salary, pc.is_active,
-       a.annual_fee AS agent_fee
+       pc.join_date, pc.contract_end_date, pc.salary, pc.is_active
 FROM player_contracts pc
 JOIN players pl ON pl.id = pc.player_id
 JOIN persons per ON per.id = pl.person_id
 JOIN positions pos ON pos.id = pc.main_position_id
-LEFT JOIN agents a ON a.id = per.agent_id
 WHERE pc.club_id = @cid
 ORDER BY pc.is_active DESC, per.last_name";
             try
             {
                 await using var cmd = new NpgsqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     result.Add(new FinanceContractItem
@@ -185,15 +187,14 @@ ORDER BY pc.is_active DESC, per.last_name";
                         StartDate = r.GetDateTime(3),
                         EndDate   = r.IsDBNull(4) ? null : r.GetDateTime(4),
                         Salary    = r.IsDBNull(5) ? null : r.GetDecimal(5),
-                        IsActive  = r.GetBoolean(6),
-                        AgentFee  = r.IsDBNull(7) ? null : r.GetDecimal(7)
+                        IsActive  = r.GetBoolean(6)
                     });
             }
             catch { }
             return result;
         }
 
-        public static async Task<List<FinanceContractItem>> GetCoachContractsAsync(int clubId)
+        public static async Task<List<FinanceContractItem>> GetCoachContractsAsync()
         {
             var result = new List<FinanceContractItem>();
             await using var conn = DatabaseService.GetConnection();
@@ -202,55 +203,61 @@ ORDER BY pc.is_active DESC, per.last_name";
             const string sql = @"
 SELECT cc.id, per.last_name||' '||per.first_name AS full_name,
        cc.role::text,
-       cc.join_date, cc.contract_end_date, cc.salary, cc.is_active,
-       a.annual_fee AS agent_fee
+       cc.join_date, cc.contract_end_date, cc.salary, cc.is_active
 FROM coach_contracts cc
 JOIN coaches c ON c.id = cc.coach_id
 JOIN persons per ON per.id = c.person_id
-LEFT JOIN agents a ON a.id = per.agent_id
 WHERE cc.club_id = @cid
 ORDER BY cc.is_active DESC, per.last_name";
             try
             {
                 await using var cmd = new NpgsqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
+                {
+                    var roleCode = r.IsDBNull(2) ? "" : r.GetString(2);
+                    var roleDisplay = roleCode switch
+                    {
+                        "head_coach" => "Главный тренер",
+                        "assistant" => "Ассистент",
+                        "goalkeeper_coach" => "Тренер вратарей",
+                        "fitness_coach" => "Тренер по физподготовке",
+                        _ => roleCode
+                    };
                     result.Add(new FinanceContractItem
                     {
                         Id        = r.GetInt32(0),
                         FullName  = r.GetString(1),
-                        Role      = r.IsDBNull(2) ? "" : r.GetString(2),
+                        Role      = roleDisplay,
                         StartDate = r.GetDateTime(3),
                         EndDate   = r.IsDBNull(4) ? null : r.GetDateTime(4),
                         Salary    = r.IsDBNull(5) ? null : r.GetDecimal(5),
-                        IsActive  = r.GetBoolean(6),
-                        AgentFee  = r.IsDBNull(7) ? null : r.GetDecimal(7)
+                        IsActive  = r.GetBoolean(6)
                     });
+                }
             }
             catch { }
             return result;
         }
 
-        public static async Task<List<SalaryPaymentItem>> GetSalaryPaymentsAsync(int clubId)
+        public static async Task<List<SalaryPaymentItem>> GetSalaryPaymentsAsync()
         {
             var result = new List<SalaryPaymentItem>();
             await using var conn = DatabaseService.GetConnection();
             await conn.OpenAsync();
 
-            const string sql = @"
-SELECT sp.id, per.last_name||' '||per.first_name AS full_name,
-       'player' AS role,
-       sp.amount, sp.payment_date, sp.payment_type::text, sp.is_paid
-FROM salary_payments sp
-JOIN players pl ON pl.id = sp.player_id
-JOIN persons per ON per.id = pl.person_id
-WHERE sp.club_id = @cid
-ORDER BY sp.payment_date DESC";
+            // Player salary payments
             try
             {
-                await using var cmd = new NpgsqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                const string pSql = @"
+SELECT psp.id, per.last_name||' '||per.first_name, 'Игрок', psp.amount, psp.payment_date, s.name
+FROM player_salary_payments psp
+JOIN players pl ON pl.id = psp.player_id
+JOIN persons per ON per.id = pl.person_id
+LEFT JOIN seasons s ON s.id = psp.season_id
+ORDER BY psp.payment_date DESC";
+                await using var cmd = new NpgsqlCommand(pSql, conn);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     result.Add(new SalaryPaymentItem
@@ -260,22 +267,49 @@ ORDER BY sp.payment_date DESC";
                         Role        = r.GetString(2),
                         Amount      = r.GetDecimal(3),
                         PaymentDate = r.GetDateTime(4),
-                        PaymentType = r.IsDBNull(5) ? "salary" : r.GetString(5),
-                        IsPaid      = r.IsDBNull(6) ? false : r.GetBoolean(6)
+                        SeasonName  = r.IsDBNull(5) ? null : r.GetString(5)
                     });
             }
             catch { }
+
+            // Coach salary payments
+            try
+            {
+                const string cSql = @"
+SELECT csp.id, per.last_name||' '||per.first_name, 'Тренер', csp.amount, csp.payment_date, s.name
+FROM coach_salary_payments csp
+JOIN coaches c ON c.id = csp.coach_id
+JOIN persons per ON per.id = c.person_id
+LEFT JOIN seasons s ON s.id = csp.season_id
+ORDER BY csp.payment_date DESC";
+                await using var cmd = new NpgsqlCommand(cSql, conn);
+                await using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    result.Add(new SalaryPaymentItem
+                    {
+                        Id          = r.GetInt32(0),
+                        FullName    = r.GetString(1),
+                        Role        = r.GetString(2),
+                        Amount      = r.GetDecimal(3),
+                        PaymentDate = r.GetDateTime(4),
+                        SeasonName  = r.IsDBNull(5) ? null : r.GetString(5)
+                    });
+            }
+            catch { }
+
+            // Sort all by date
+            result.Sort((a, b) => b.PaymentDate.CompareTo(a.PaymentDate));
             return result;
         }
 
-        public static async Task<List<PlayerValueItem>> GetAllPlayersWithValuesAsync(int clubId)
+        public static async Task<List<PlayerValueItem>> GetAllPlayersWithValuesAsync()
         {
             var result = new List<PlayerValueItem>();
             await using var conn = DatabaseService.GetConnection();
             await conn.OpenAsync();
 
             const string playerSql = @"
-SELECT pl.id, per.last_name||' '||per.first_name AS full_name
+SELECT pl.id, per.last_name||' '||per.first_name
 FROM player_contracts pc
 JOIN players pl ON pl.id = pc.player_id
 JOIN persons per ON per.id = pl.person_id
@@ -284,7 +318,7 @@ ORDER BY per.last_name";
             try
             {
                 await using var cmd = new NpgsqlCommand(playerSql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     result.Add(new PlayerValueItem { PlayerId = r.GetInt32(0), FullName = r.GetString(1) });
@@ -307,35 +341,70 @@ ORDER BY per.last_name";
             return result;
         }
 
-        public static async Task<List<SeasonReport>> GetSeasonReportsAsync(int clubId)
+        public static async Task<List<SeasonReport>> GetSeasonReportsAsync()
         {
             var result = new List<SeasonReport>();
             await using var conn = DatabaseService.GetConnection();
             await conn.OpenAsync();
 
-            const string sql = @"
-SELECT s.name AS season_name,
-  COALESCE(SUM(CASE WHEN sp.payment_type='salary' THEN sp.amount ELSE 0 END), 0) AS salaries,
-  COALESCE(SUM(CASE WHEN sp.payment_type='bonus'  THEN sp.amount ELSE 0 END), 0) AS bonuses
-FROM seasons s
-LEFT JOIN salary_payments sp ON sp.season_id = s.id AND sp.club_id = @cid
-GROUP BY s.name, s.start_date
-ORDER BY s.start_date DESC
-LIMIT 5";
             try
             {
+                const string sql = @"
+SELECT s.id, s.name,
+  (SELECT COALESCE(SUM(amount),0) FROM player_salary_payments WHERE season_id=s.id),
+  (SELECT COALESCE(SUM(amount),0) FROM coach_salary_payments csp
+     JOIN coaches co ON co.id=csp.coach_id
+     JOIN coach_contracts ccon ON ccon.coach_id=co.id AND ccon.club_id=@cid AND ccon.is_active=TRUE
+     WHERE csp.season_id=s.id),
+  (SELECT COALESCE(SUM(transfer_fee),0) FROM transfers WHERE direction='in' AND season_id=s.id),
+  (SELECT COALESCE(SUM(transfer_fee),0) FROM transfers WHERE direction='out' AND season_id=s.id)
+FROM seasons s ORDER BY s.start_date DESC LIMIT 5";
                 await using var cmd = new NpgsqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("cid", clubId);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
-                    result.Add(new SeasonReport
+                {
+                    var seasonId = r.GetInt32(0);
+                    var report = new SeasonReport
                     {
-                        SeasonName    = r.IsDBNull(0) ? "—" : r.GetString(0),
-                        TotalSalaries = Convert.ToDecimal(r.GetValue(1)),
-                        TotalBonuses  = Convert.ToDecimal(r.GetValue(2))
-                    });
+                        SeasonName         = r.GetString(1),
+                        TotalPlayerSalaries= Convert.ToDecimal(r.GetValue(2)),
+                        TotalCoachSalaries = Convert.ToDecimal(r.GetValue(3)),
+                        TransfersIn        = Convert.ToDecimal(r.GetValue(4)),
+                        TransfersOut       = Convert.ToDecimal(r.GetValue(5))
+                    };
+                    result.Add(report);
+                }
             }
             catch { }
+
+            // Add match results per season
+            foreach (var report in result)
+            {
+                try
+                {
+                    const string matchSql = @"
+SELECT
+  SUM(CASE WHEN (m.home_club_id=@cid AND m.home_score>m.away_score) OR (m.away_club_id=@cid AND m.away_score>m.home_score) THEN 1 ELSE 0 END),
+  SUM(CASE WHEN m.home_score=m.away_score THEN 1 ELSE 0 END),
+  SUM(CASE WHEN (m.home_club_id=@cid AND m.home_score<m.away_score) OR (m.away_club_id=@cid AND m.away_score<m.home_score) THEN 1 ELSE 0 END)
+FROM matches m
+JOIN tournament_seasons ts ON ts.id=m.tournament_season_id
+JOIN seasons s ON s.id=ts.season_id
+WHERE (m.home_club_id=@cid OR m.away_club_id=@cid) AND m.status='finished' AND s.name=@sn";
+                    await using var cmd = new NpgsqlCommand(matchSql, conn);
+                    cmd.Parameters.AddWithValue("cid", OurClubId);
+                    cmd.Parameters.AddWithValue("sn", report.SeasonName);
+                    await using var r = await cmd.ExecuteReaderAsync();
+                    if (await r.ReadAsync())
+                    {
+                        report.Wins   = r.IsDBNull(0) ? 0 : Convert.ToInt32(r.GetValue(0));
+                        report.Draws  = r.IsDBNull(1) ? 0 : Convert.ToInt32(r.GetValue(1));
+                        report.Losses = r.IsDBNull(2) ? 0 : Convert.ToInt32(r.GetValue(2));
+                    }
+                }
+                catch { }
+            }
             return result;
         }
     }

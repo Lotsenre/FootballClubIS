@@ -8,6 +8,7 @@ namespace FootballClubIS.ViewModels
     {
         public int Position { get; set; }
         public string TeamName { get; set; } = "";
+        public string? TeamLogo { get; set; }
         public int Played { get; set; }
         public int Won { get; set; }
         public int Drawn { get; set; }
@@ -56,7 +57,7 @@ namespace FootballClubIS.ViewModels
             try
             {
                 var list = await TournamentService.GetTournamentsAsync();
-                foreach (var t in list) Tournaments.Add(new TournamentInfo { Id = t.Id, Name = t.Name, Type = t.Type });
+                foreach (var t in list) Tournaments.Add(new TournamentInfo { Id = t.TournamentSeasonId, Name = t.Name, Type = t.Type });
                 if (Tournaments.Count > 0) SelectedTournament = Tournaments[0];
             }
             catch { }

@@ -26,15 +26,15 @@ namespace FootballClubIS.ViewModels.Finance
 
         public FinanceContractsViewModel(ContractType type) { _type = type; }
 
-        public async Task LoadAsync(int clubId = 1)
+        public async Task LoadAsync()
         {
             IsLoading = true;
             Contracts.Clear();
             try
             {
                 var list = _type == ContractType.Player
-                    ? await FinanceService.GetPlayerContractsAsync(clubId)
-                    : await FinanceService.GetCoachContractsAsync(clubId);
+                    ? await FinanceService.GetPlayerContractsAsync()
+                    : await FinanceService.GetCoachContractsAsync();
                 foreach (var c in list) Contracts.Add(c);
             }
             catch { }

@@ -110,7 +110,7 @@
                             <StackPanel Margin="6,0" HorizontalAlignment="Center">
                                 <Grid Width="72" Height="72">
                                     <Ellipse Width="72" Height="72" Stroke="#A5D6A7" StrokeThickness="7" Fill="Transparent"/>
-                                    <Ellipse Width="72" Height="72" Stroke="#4CAF50" StrokeThickness="7" Fill="Transparent"
+                                    <Ellipse Width="72" Height="72" Stroke="#1B5E20" StrokeThickness="7" Fill="Transparent"
                                              StrokeDashArray="{Binding Player.StartPercentage, Converter={StaticResource PercentToStrokeDash}, ConverterParameter=30}"
                                              RenderTransformOrigin="0.5,0.5">
                                         <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
@@ -125,7 +125,7 @@
                             <StackPanel Margin="6,0" HorizontalAlignment="Center">
                                 <Grid Width="72" Height="72">
                                     <Ellipse Width="72" Height="72" Stroke="#A5D6A7" StrokeThickness="7" Fill="Transparent"/>
-                                    <Ellipse Width="72" Height="72" Stroke="#4CAF50" StrokeThickness="7" Fill="Transparent"
+                                    <Ellipse Width="72" Height="72" Stroke="#1B5E20" StrokeThickness="7" Fill="Transparent"
                                              StrokeDashArray="{Binding Player.AssistRatePercent, Converter={StaticResource PercentToStrokeDash}, ConverterParameter=30}"
                                              RenderTransformOrigin="0.5,0.5">
                                         <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>

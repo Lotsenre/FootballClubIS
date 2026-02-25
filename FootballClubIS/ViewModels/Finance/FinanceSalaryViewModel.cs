@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -24,18 +24,16 @@ namespace FootballClubIS.ViewModels.Finance
         public string[] FilterTypes { get; } =
         {
             "Все",
-            "Оклад",
-            "Бонус",
-            "Выплачено",
-            "Ожидается"
+            "Игроки",
+            "Тренеры"
         };
 
-        public async Task LoadAsync(int clubId = 1)
+        public async Task LoadAsync()
         {
             IsLoading = true;
             try
             {
-                _all = await FinanceService.GetSalaryPaymentsAsync(clubId);
+                _all = await FinanceService.GetSalaryPaymentsAsync();
                 ApplyFilter();
             }
             catch { }
@@ -46,11 +44,9 @@ namespace FootballClubIS.ViewModels.Finance
         {
             var filtered = _filterType switch
             {
-                "Оклад"       => _all.Where(x => x.PaymentType == "salary"),
-                "Бонус"       => _all.Where(x => x.PaymentType == "bonus"),
-                "Выплачено"  => _all.Where(x => x.IsPaid),
-                "Ожидается"  => _all.Where(x => !x.IsPaid),
-                _                                       => _all.AsEnumerable()
+                "Игроки"  => _all.Where(x => x.Role == "Игрок"),
+                "Тренеры" => _all.Where(x => x.Role == "Тренер"),
+                _         => _all.AsEnumerable()
             };
             Payments.Clear();
             foreach (var p in filtered) Payments.Add(p);

@@ -31,11 +31,11 @@ namespace FootballClubIS.Services
         public string MinuteDisplay => $"{Minute}'";
         public string Icon => EventType switch
         {
-            "goal"        => "⚽",
-            "yellow_card" => "🟨",
-            "red_card"    => "🟥",
-            "substitution"=> "🔄",
-            _             => "•"
+            "goal"         => "\u26BD",
+            "yellow_card"  => "\uD83D\uDFE8",
+            "red_card"     => "\uD83D\uDFE5",
+            "substitution" => "\uD83D\uDD04",
+            _              => "\u2022"
         };
     }
 
@@ -61,11 +61,12 @@ SELECT m.id,
        ac.name AS away_team,
        m.home_score, m.away_score,
        m.match_date,
-       comp.name AS competition
+       t.name AS competition
 FROM matches m
-JOIN clubs hc   ON hc.id = m.home_club_id
-JOIN clubs ac   ON ac.id = m.away_club_id
-LEFT JOIN competitions comp ON comp.id = m.competition_id
+JOIN clubs hc ON hc.id = m.home_club_id
+JOIN clubs ac ON ac.id = m.away_club_id
+LEFT JOIN tournament_seasons ts ON ts.id = m.tournament_season_id
+LEFT JOIN tournaments t ON t.id = ts.tournament_id
 WHERE m.id = @id";
             try
             {
@@ -94,32 +95,105 @@ WHERE m.id = @id";
             await using var conn = DatabaseService.GetConnection();
             await conn.OpenAsync();
 
-            const string sql = @"
-SELECT me.minute,
-       per.last_name||' '||per.first_name AS player_name,
-       c.name AS team_name,
-       me.event_type::text
-FROM match_events me
-JOIN players pl ON pl.id = me.player_id
-JOIN persons per ON per.id = pl.person_id
-JOIN clubs c ON c.id = me.club_id
-WHERE me.match_id = @id
-ORDER BY me.minute, me.id";
+            // Goals
             try
             {
-                await using var cmd = new NpgsqlCommand(sql, conn);
+                const string goalSql = @"
+SELECT mg.minute,
+       per.last_name||' '||per.first_name,
+       CASE WHEN m.home_club_id = pc.club_id THEN hc.name ELSE ac.name END,
+       'goal'
+FROM match_goals mg
+JOIN players pl ON pl.id = mg.scorer_id
+JOIN persons per ON per.id = pl.person_id
+JOIN matches m ON m.id = mg.match_id
+JOIN clubs hc ON hc.id = m.home_club_id
+JOIN clubs ac ON ac.id = m.away_club_id
+LEFT JOIN player_contracts pc ON pc.player_id = pl.id AND pc.is_active = TRUE
+WHERE mg.match_id = @id
+ORDER BY mg.minute";
+                await using var cmd = new NpgsqlCommand(goalSql, conn);
                 cmd.Parameters.AddWithValue("id", matchId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     result.Add(new MatchEventRow
                     {
-                        Minute     = r.IsDBNull(0) ? 0 : r.GetInt32(0),
+                        Minute     = r.GetInt32(0),
                         PlayerName = r.GetString(1),
                         TeamName   = r.IsDBNull(2) ? "" : r.GetString(2),
-                        EventType  = r.IsDBNull(3) ? "" : r.GetString(3)
+                        EventType  = "goal"
                     });
             }
             catch { }
+
+            // Cards
+            try
+            {
+                const string cardSql = @"
+SELECT mc.minute,
+       per.last_name||' '||per.first_name,
+       CASE WHEN m.home_club_id = pc.club_id THEN hc.name ELSE ac.name END,
+       mc.card_type::text
+FROM match_cards mc
+JOIN players pl ON pl.id = mc.player_id
+JOIN persons per ON per.id = pl.person_id
+JOIN matches m ON m.id = mc.match_id
+JOIN clubs hc ON hc.id = m.home_club_id
+JOIN clubs ac ON ac.id = m.away_club_id
+LEFT JOIN player_contracts pc ON pc.player_id = pl.id AND pc.is_active = TRUE
+WHERE mc.match_id = @id
+ORDER BY mc.minute";
+                await using var cmd = new NpgsqlCommand(cardSql, conn);
+                cmd.Parameters.AddWithValue("id", matchId);
+                await using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                {
+                    var cardType = r.GetString(3);
+                    result.Add(new MatchEventRow
+                    {
+                        Minute     = r.GetInt32(0),
+                        PlayerName = r.GetString(1),
+                        TeamName   = r.IsDBNull(2) ? "" : r.GetString(2),
+                        EventType  = cardType == "red" ? "red_card" : "yellow_card"
+                    });
+                }
+            }
+            catch { }
+
+            // Substitutions
+            try
+            {
+                const string subSql = @"
+SELECT ms.minute,
+       pout.last_name||' '||pout.first_name || ' → ' || pin.last_name||' '||pin.first_name,
+       CASE WHEN m.home_club_id = pc.club_id THEN hc.name ELSE ac.name END,
+       'substitution'
+FROM match_substitutions ms
+JOIN players plout ON plout.id = ms.player_out_id
+JOIN persons pout ON pout.id = plout.person_id
+JOIN players plin ON plin.id = ms.player_in_id
+JOIN persons pin ON pin.id = plin.person_id
+JOIN matches m ON m.id = ms.match_id
+JOIN clubs hc ON hc.id = m.home_club_id
+JOIN clubs ac ON ac.id = m.away_club_id
+LEFT JOIN player_contracts pc ON pc.player_id = plout.id AND pc.is_active = TRUE
+WHERE ms.match_id = @id
+ORDER BY ms.minute";
+                await using var cmd = new NpgsqlCommand(subSql, conn);
+                cmd.Parameters.AddWithValue("id", matchId);
+                await using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    result.Add(new MatchEventRow
+                    {
+                        Minute     = r.GetInt32(0),
+                        PlayerName = r.GetString(1),
+                        TeamName   = r.IsDBNull(2) ? "" : r.GetString(2),
+                        EventType  = "substitution"
+                    });
+            }
+            catch { }
+
+            result.Sort((a, b) => a.Minute.CompareTo(b.Minute));
             return result;
         }
 
@@ -130,16 +204,18 @@ ORDER BY me.minute, me.id";
             await conn.OpenAsync();
 
             const string sql = @"
-SELECT COALESCE(ml.shirt_number, 0),
+SELECT COALESCE(pc.shirt_number, 0),
        per.last_name||' '||per.first_name AS full_name,
        pos.code,
-       ml.is_starter
+       ml.is_starting
 FROM match_lineups ml
 JOIN players pl ON pl.id = ml.player_id
 JOIN persons per ON per.id = pl.person_id
-LEFT JOIN positions pos ON pos.id = ml.position_id
-WHERE ml.match_id = @mid AND ml.club_id = @cid
-ORDER BY ml.is_starter DESC, ml.shirt_number";
+LEFT JOIN player_contracts pc ON pc.player_id = pl.id AND pc.is_active = TRUE
+LEFT JOIN positions pos ON pos.id = pc.main_position_id
+WHERE ml.match_id = @mid
+  AND pc.club_id = @cid
+ORDER BY ml.is_starting DESC, pc.shirt_number";
             try
             {
                 await using var cmd = new NpgsqlCommand(sql, conn);

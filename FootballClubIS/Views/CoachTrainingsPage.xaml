@@ -77,6 +77,11 @@
                                     </TextBlock>
                                     <TextBlock Text="{Binding WeekdayAbbr}" FontSize="9" Foreground="#888" VerticalAlignment="Center"/>
                                 </StackPanel>
+                                <!-- Match opponent logo -->
+                                <Image Source="{Binding MatchLogoPath}" Width="20" Height="20"
+                                       Margin="0,2,0,2" Stretch="Uniform"
+                                       HorizontalAlignment="Center"
+                                       Visibility="{Binding HasMatch, Converter={StaticResource BoolToVisibility}}"/>
                                 <ItemsControl ItemsSource="{Binding TrainingColors}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>

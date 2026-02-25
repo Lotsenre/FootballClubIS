@@ -32,13 +32,13 @@ namespace FootballClubIS.ViewModels.Finance
         public IEnumerable<ISeries> ValueSeries { get; private set; } = Enumerable.Empty<ISeries>();
         public string CurrentValueDisplay => _selectedPlayer?.ValueDisplay ?? "—";
 
-        public async Task LoadAsync(int clubId = 1)
+        public async Task LoadAsync()
         {
             IsLoading = true;
             Players.Clear();
             try
             {
-                var list = await FinanceService.GetAllPlayersWithValuesAsync(clubId);
+                var list = await FinanceService.GetAllPlayersWithValuesAsync();
                 foreach (var p in list) Players.Add(p);
                 if (Players.Count > 0) SelectedPlayer = Players[0];
             }

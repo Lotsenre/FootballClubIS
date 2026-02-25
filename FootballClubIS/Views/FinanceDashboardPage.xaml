@@ -31,15 +31,6 @@
                                        Foreground="#F57F17"/>
                         </StackPanel>
                     </Border>
-                    <!-- Transfers -->
-                    <Border Background="#F3E5F5" BorderBrush="#CE93D8" BorderThickness="1"
-                            CornerRadius="8" Padding="16,12" MinWidth="160">
-                        <StackPanel>
-                            <TextBlock Text="Трансферный бюджет" FontSize="12" Foreground="#555"/>
-                            <TextBlock Text="{Binding TransferDisplay}" FontSize="20" FontWeight="Bold"
-                                       Foreground="#6A1B9A"/>
-                        </StackPanel>
-                    </Border>
                 </StackPanel>
 
                 <!-- Income / Expense chart -->

@@ -58,10 +58,10 @@
                                     <RowDefinition/>
                                     <RowDefinition/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Оклады:"        FontSize="12" Margin="0,3"/>
-                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedReport.SalariesDisplay}" FontSize="12" Margin="0,3" FontWeight="SemiBold"/>
-                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Бонусы:"        FontSize="12" Margin="0,3"/>
-                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedReport.BonusesDisplay}"  FontSize="12" Margin="0,3" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Зарплаты игроков:" FontSize="12" Margin="0,3"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedReport.PlayerSalariesDisplay}" FontSize="12" Margin="0,3" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Зарплаты тренеров:" FontSize="12" Margin="0,3"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedReport.CoachSalariesDisplay}"  FontSize="12" Margin="0,3" FontWeight="SemiBold"/>
                                 <TextBlock Grid.Row="2" Grid.Column="0" Text="Трансферы вх.:" FontSize="12" Margin="0,3"/>
                                 <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedReport.TransfersInDisplay}" FontSize="12" Margin="0,3" FontWeight="SemiBold"/>
                                 <TextBlock Grid.Row="3" Grid.Column="0" Text="Трансферы исх.:" FontSize="12" Margin="0,3"/>
