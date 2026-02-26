@@ -22,7 +22,9 @@ SELECT ts.id, t.name, t.type::text
 FROM tournament_seasons ts
 JOIN tournaments t ON t.id = ts.tournament_id
 JOIN seasons s ON s.id = ts.season_id
-ORDER BY s.end_date DESC, t.name";
+WHERE t.type != 'friendly'
+  AND s.id = (SELECT id FROM seasons ORDER BY end_date DESC LIMIT 1)
+ORDER BY t.name";
                 await using var cmd = new NpgsqlCommand(sql, conn);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())

@@ -16,11 +16,19 @@ namespace FootballClubIS.ViewModels.Admin
         public override string ToString() => Name;
     }
 
+    public class SeasonFilterItem
+    {
+        public int? SeasonId { get; set; }
+        public string Name { get; set; } = "";
+        public override string ToString() => Name;
+    }
+
     public class AdminMatchesViewModel : BaseViewModel
     {
         private bool _isLoading = true;
         private AdminMatchItem? _selectedMatch;
         private TournamentFilterItem? _selectedTournament;
+        private SeasonFilterItem? _selectedSeason;
 
         public bool IsLoading { get => _isLoading; set => SetProperty(ref _isLoading, value); }
         public AdminMatchItem? SelectedMatch { get => _selectedMatch; set => SetProperty(ref _selectedMatch, value); }
@@ -35,7 +43,18 @@ namespace FootballClubIS.ViewModels.Admin
             }
         }
 
+        public SeasonFilterItem? SelectedSeason
+        {
+            get => _selectedSeason;
+            set
+            {
+                SetProperty(ref _selectedSeason, value);
+                _ = LoadMatchesAsync();
+            }
+        }
+
         public ObservableCollection<TournamentFilterItem> TournamentFilters { get; } = new();
+        public ObservableCollection<SeasonFilterItem> SeasonFilters { get; } = new();
         public ObservableCollection<AdminMatchItem> Matches { get; } = new();
 
         public ICommand RefreshCommand { get; }
@@ -80,9 +99,21 @@ namespace FootballClubIS.ViewModels.Admin
         {
             IsLoading = true;
             TournamentFilters.Clear();
+            SeasonFilters.Clear();
             Matches.Clear();
             try
             {
+                // Load seasons
+                SeasonFilters.Add(new SeasonFilterItem { SeasonId = null, Name = "Все сезоны" });
+                var seasons = await AdminService.GetSeasonsAsync();
+                foreach (var s in seasons)
+                    SeasonFilters.Add(new SeasonFilterItem { SeasonId = s.Id, Name = s.Name });
+
+                // Default to latest season (first in list after "Все")
+                _selectedSeason = SeasonFilters.Count > 1 ? SeasonFilters[1] : SeasonFilters[0];
+                OnPropertyChanged(nameof(SelectedSeason));
+
+                // Load tournaments
                 TournamentFilters.Add(new TournamentFilterItem { TournamentSeasonId = null, Name = "Все турниры" });
                 var tournaments = await AdminService.GetTournamentsAsync();
                 foreach (var t in tournaments)
@@ -102,7 +133,9 @@ namespace FootballClubIS.ViewModels.Admin
             Matches.Clear();
             try
             {
-                var list = await AdminService.GetMatchesAsync(_selectedTournament?.TournamentSeasonId);
+                var list = await AdminService.GetMatchesAsync(
+                    _selectedTournament?.TournamentSeasonId,
+                    _selectedSeason?.SeasonId);
                 foreach (var m in list) Matches.Add(m);
             }
             catch { }

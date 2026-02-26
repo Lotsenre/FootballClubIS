@@ -33,6 +33,8 @@
                                 <ColumnDefinition Width="110"/>
                                 <ColumnDefinition Width="90"/>
                                 <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="ФИО"        Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="1" Text="Позиция"    Foreground="White" FontWeight="Bold" FontSize="12"/>
@@ -40,6 +42,8 @@
                             <TextBlock Grid.Column="3" Text="Оклад"      Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="4" Text="Агентские"  Foreground="White" FontWeight="Bold" FontSize="12"/>
                             <TextBlock Grid.Column="5" Text="Статус"     Foreground="White" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="6" Text=""           Foreground="White" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock Grid.Column="7" Text=""           Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Grid>
                     </Border>
 
@@ -66,6 +70,8 @@
                                             <ColumnDefinition Width="110"/>
                                             <ColumnDefinition Width="90"/>
                                             <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding FullName}"      FontSize="12" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Role}"          FontSize="12" VerticalAlignment="Center"/>
@@ -86,6 +92,44 @@
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
+                                        <Button Grid.Column="6" Content="Просмотр"
+                                                FontSize="11" Padding="6,3"
+                                                Background="#2196F3" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.ViewContractCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                            CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="#1976D2"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button Grid.Column="7" Content="PDF"
+                                                FontSize="11" Padding="6,3"
+                                                Background="#FF9800" Foreground="White" BorderThickness="0" Cursor="Hand"
+                                                Command="{Binding DataContext.ExportPdfCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                            CornerRadius="3" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="#F57C00"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

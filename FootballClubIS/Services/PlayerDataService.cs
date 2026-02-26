@@ -294,7 +294,7 @@ ORDER BY valuation_date ASC";
             await conn.OpenAsync();
 
             const string sql = @"
-SELECT
+SELECT DISTINCT
     m.id,
     m.home_club_id, m.away_club_id,
     ch.name  AS home_team, ch.logo_path AS home_logo,
@@ -304,13 +304,15 @@ SELECT
     m.home_score,
     m.away_score,
     t.name AS competition_name
-FROM match_lineups ml
-JOIN matches m ON m.id = ml.match_id
+FROM matches m
 JOIN clubs ch ON ch.id = m.home_club_id
 JOIN clubs ca ON ca.id = m.away_club_id
 LEFT JOIN tournament_seasons ts ON ts.id = m.tournament_season_id
 LEFT JOIN tournaments t ON t.id = ts.tournament_id
-WHERE ml.player_id = @pid
+LEFT JOIN match_lineups ml ON ml.match_id = m.id AND ml.player_id = @pid
+LEFT JOIN player_contracts pc ON pc.player_id = @pid AND pc.is_active = TRUE
+WHERE ml.player_id IS NOT NULL
+   OR (pc.club_id IS NOT NULL AND (m.home_club_id = pc.club_id OR m.away_club_id = pc.club_id) AND m.status != 'finished')
 ORDER BY m.match_date DESC";
 
             await using var cmd = new NpgsqlCommand(sql, conn);
@@ -346,9 +348,9 @@ ORDER BY m.match_date DESC";
 
             const string sql = @"
 SELECT t.training_date, t.type::text, t.time_of_day::text
-FROM training_attendances ta
-JOIN trainings t ON t.id = ta.training_id
-WHERE ta.player_id = @pid
+FROM trainings t
+JOIN player_contracts pc ON pc.player_id = @pid AND pc.is_active = TRUE
+WHERE t.club_id = pc.club_id
   AND EXTRACT(YEAR FROM t.training_date)  = @year
   AND EXTRACT(MONTH FROM t.training_date) = @month
 ORDER BY t.training_date";

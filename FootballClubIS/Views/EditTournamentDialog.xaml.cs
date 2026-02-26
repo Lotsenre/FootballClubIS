@@ -25,6 +25,30 @@ namespace FootballClubIS.Views
                     break;
                 }
             }
+
+            // Load standings async
+            LoadStandingsAsync(item.Id);
+        }
+
+        private async void LoadStandingsAsync(int tournamentSeasonId)
+        {
+            try
+            {
+                var standings = await AdminService.GetTournamentStandingsAsync(tournamentSeasonId);
+                if (standings.Count > 0)
+                {
+                    StandingsListBox.ItemsSource = standings;
+                    EmptyStandings.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    EmptyStandings.Visibility = Visibility.Visible;
+                }
+            }
+            catch
+            {
+                EmptyStandings.Visibility = Visibility.Visible;
+            }
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)

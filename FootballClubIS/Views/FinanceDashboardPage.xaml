@@ -39,6 +39,7 @@
                         <TextBlock Text="Доходы и расходы (12 месяцев)"
                                    FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
                         <lvc:CartesianChart Series="{Binding FlowSeries}"
+                                            XAxes="{Binding XAxes}"
                                             Height="200"
                                             LegendPosition="Bottom"/>
                     </StackPanel>

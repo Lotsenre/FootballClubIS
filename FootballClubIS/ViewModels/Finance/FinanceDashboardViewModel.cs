@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using FootballClubIS.Services;
@@ -16,6 +18,7 @@ namespace FootballClubIS.ViewModels.Finance
         public BudgetSummary Budget { get => _budget; set => SetProperty(ref _budget, value); }
 
         public IEnumerable<ISeries> FlowSeries { get; private set; } = Enumerable.Empty<ISeries>();
+        public Axis[] XAxes { get; private set; } = Array.Empty<Axis>();
 
         public string BalanceDisplay => $"{Budget.TotalBalance:N0} ₽";
         public string PayrollDisplay => $"{Budget.PayrollMonthly:N0} ₽/мес";
@@ -26,6 +29,19 @@ namespace FootballClubIS.ViewModels.Finance
             try
             {
                 Budget = await FinanceService.GetBudgetSummaryAsync();
+
+                var monthLabels = Budget.MonthlyFlow
+                    .Select(x => x.Date.ToString("MMM yy", CultureInfo.GetCultureInfo("ru-RU")))
+                    .ToArray();
+
+                XAxes = new Axis[]
+                {
+                    new Axis
+                    {
+                        Labels = monthLabels,
+                        LabelsRotation = 30
+                    }
+                };
 
                 var income  = new LineSeries<decimal>
                 {
@@ -45,6 +61,7 @@ namespace FootballClubIS.ViewModels.Finance
                 };
                 FlowSeries = new ISeries[] { income, expense };
                 OnPropertyChanged(nameof(FlowSeries));
+                OnPropertyChanged(nameof(XAxes));
                 OnPropertyChanged(nameof(BalanceDisplay));
                 OnPropertyChanged(nameof(PayrollDisplay));
             }

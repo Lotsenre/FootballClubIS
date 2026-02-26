@@ -182,3 +182,13 @@ C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\
 C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\AddTrainingDialog.g.cs
 C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\MatchLineupWindow.g.cs
 C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\PlayerStatsWindow.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditClubDialog.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditMatchDialog.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditPlayerDialog.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditClubDialog.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditMatchDialog.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditPlayerDialog.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditTournamentDialog.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\EditTournamentDialog.g.cs
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\MatchStatsDialog.baml
+C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\obj\Debug\net9.0-windows\Views\MatchStatsDialog.g.cs

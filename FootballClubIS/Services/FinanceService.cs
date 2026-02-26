@@ -38,6 +38,7 @@ namespace FootballClubIS.Services
         public string PeriodDisplay => EndDate.HasValue
             ? $"{StartDate:dd.MM.yyyy} — {EndDate:dd.MM.yyyy}"
             : $"с {StartDate:dd.MM.yyyy}";
+        public string AgentFeeDisplay => "—";
     }
 
     public class SalaryPaymentItem
@@ -48,9 +49,12 @@ namespace FootballClubIS.Services
         public decimal Amount { get; set; }
         public DateTime PaymentDate { get; set; }
         public string? SeasonName { get; set; }
+        public bool IsPaid { get; set; } = true;
 
         public string AmountDisplay => $"{Amount:N0} ₽";
         public string DateDisplay => PaymentDate.ToString("dd.MM.yyyy");
+        public string TypeDisplay => Role;
+        public string StatusDisplay => IsPaid ? "Выплачено" : "Ожидание";
     }
 
     public class PlayerValueItem
@@ -78,7 +82,7 @@ namespace FootballClubIS.Services
         public string CoachSalariesDisplay => $"{TotalCoachSalaries:N0} ₽";
         public string TransfersInDisplay => $"€ {TransfersIn:N0}";
         public string TransfersOutDisplay => $"€ {TransfersOut:N0}";
-        public string ResultDisplay => $"{Wins}П / {Draws}Н / {Losses}П";
+        public string ResultDisplay => $"{Wins}В / {Draws}Н / {Losses}П";
     }
 
     public static class FinanceService
@@ -251,13 +255,15 @@ ORDER BY cc.is_active DESC, per.last_name";
             try
             {
                 const string pSql = @"
-SELECT psp.id, per.last_name||' '||per.first_name, 'Игрок', psp.amount, psp.payment_date, s.name
+SELECT DISTINCT psp.id, per.last_name||' '||per.first_name, 'Игрок', psp.amount, psp.payment_date, s.name
 FROM player_salary_payments psp
 JOIN players pl ON pl.id = psp.player_id
 JOIN persons per ON per.id = pl.person_id
+JOIN player_contracts pc ON pc.player_id = pl.id AND pc.club_id = @cid AND pc.is_active = TRUE
 LEFT JOIN seasons s ON s.id = psp.season_id
 ORDER BY psp.payment_date DESC";
                 await using var cmd = new NpgsqlCommand(pSql, conn);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     result.Add(new SalaryPaymentItem
@@ -276,13 +282,15 @@ ORDER BY psp.payment_date DESC";
             try
             {
                 const string cSql = @"
-SELECT csp.id, per.last_name||' '||per.first_name, 'Тренер', csp.amount, csp.payment_date, s.name
+SELECT DISTINCT csp.id, per.last_name||' '||per.first_name, 'Тренер', csp.amount, csp.payment_date, s.name
 FROM coach_salary_payments csp
 JOIN coaches c ON c.id = csp.coach_id
 JOIN persons per ON per.id = c.person_id
+JOIN coach_contracts cc ON cc.coach_id = c.id AND cc.club_id = @cid AND cc.is_active = TRUE
 LEFT JOIN seasons s ON s.id = csp.season_id
 ORDER BY csp.payment_date DESC";
                 await using var cmd = new NpgsqlCommand(cSql, conn);
+                cmd.Parameters.AddWithValue("cid", OurClubId);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     result.Add(new SalaryPaymentItem

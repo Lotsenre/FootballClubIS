@@ -48,7 +48,6 @@ namespace FootballClubIS.ViewModels.Admin
             TypeFilters.Add(new TournamentTypeFilter { Code = null, Name = "Все турниры" });
             TypeFilters.Add(new TournamentTypeFilter { Code = "league", Name = "Лига" });
             TypeFilters.Add(new TournamentTypeFilter { Code = "cup", Name = "Кубок" });
-            TypeFilters.Add(new TournamentTypeFilter { Code = "friendly", Name = "Товарищеский" });
         }
 
         public async Task LoadAsync()

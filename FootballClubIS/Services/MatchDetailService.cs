@@ -15,6 +15,26 @@ namespace FootballClubIS.Services
         public DateTime MatchDate   { get; set; }
         public string?  Competition { get; set; }
 
+        // Extended stats
+        public int HomeShots { get; set; }
+        public int AwayShots { get; set; }
+        public int HomeShotsOnTarget { get; set; }
+        public int AwayShotsOnTarget { get; set; }
+        public int HomeFouls { get; set; }
+        public int AwayFouls { get; set; }
+        public int HomeCorners { get; set; }
+        public int AwayCorners { get; set; }
+        public int HomeOffsides { get; set; }
+        public int AwayOffsides { get; set; }
+        public int HomePossession { get; set; }
+        public int AwayPossession { get; set; }
+        public int HomeFreeKicks { get; set; }
+        public int AwayFreeKicks { get; set; }
+        public int HomeYellows { get; set; }
+        public int AwayYellows { get; set; }
+        public int HomeReds { get; set; }
+        public int AwayReds { get; set; }
+
         public string ScoreDisplay => HomeScore.HasValue && AwayScore.HasValue
             ? $"{HomeScore} : {AwayScore}"
             : "- : -";
@@ -61,7 +81,16 @@ SELECT m.id,
        ac.name AS away_team,
        m.home_score, m.away_score,
        m.match_date,
-       t.name AS competition
+       t.name AS competition,
+       COALESCE(m.home_shots, 0), COALESCE(m.away_shots, 0),
+       COALESCE(m.home_shots_on_target, 0), COALESCE(m.away_shots_on_target, 0),
+       COALESCE(m.home_fouls, 0), COALESCE(m.away_fouls, 0),
+       COALESCE(m.home_corners, 0), COALESCE(m.away_corners, 0),
+       COALESCE(m.home_offsides, 0), COALESCE(m.away_offsides, 0),
+       COALESCE(m.home_possession, 50), COALESCE(m.away_possession, 50),
+       COALESCE(m.home_free_kicks, 0), COALESCE(m.away_free_kicks, 0),
+       COALESCE(m.home_yellows, 0), COALESCE(m.away_yellows, 0),
+       COALESCE(m.home_reds, 0), COALESCE(m.away_reds, 0)
 FROM matches m
 JOIN clubs hc ON hc.id = m.home_club_id
 JOIN clubs ac ON ac.id = m.away_club_id
@@ -76,13 +105,31 @@ WHERE m.id = @id";
                 if (await r.ReadAsync())
                     return new MatchDetailInfo
                     {
-                        Id          = r.GetInt32(0),
-                        HomeTeam    = r.GetString(1),
-                        AwayTeam    = r.GetString(2),
-                        HomeScore   = r.IsDBNull(3) ? null : r.GetInt32(3),
-                        AwayScore   = r.IsDBNull(4) ? null : r.GetInt32(4),
-                        MatchDate   = r.GetDateTime(5),
-                        Competition = r.IsDBNull(6) ? null : r.GetString(6)
+                        Id               = r.GetInt32(0),
+                        HomeTeam         = r.GetString(1),
+                        AwayTeam         = r.GetString(2),
+                        HomeScore        = r.IsDBNull(3) ? null : r.GetInt32(3),
+                        AwayScore        = r.IsDBNull(4) ? null : r.GetInt32(4),
+                        MatchDate        = r.GetDateTime(5),
+                        Competition      = r.IsDBNull(6) ? null : r.GetString(6),
+                        HomeShots        = r.GetInt32(7),
+                        AwayShots        = r.GetInt32(8),
+                        HomeShotsOnTarget= r.GetInt32(9),
+                        AwayShotsOnTarget= r.GetInt32(10),
+                        HomeFouls        = r.GetInt32(11),
+                        AwayFouls        = r.GetInt32(12),
+                        HomeCorners      = r.GetInt32(13),
+                        AwayCorners      = r.GetInt32(14),
+                        HomeOffsides     = r.GetInt32(15),
+                        AwayOffsides     = r.GetInt32(16),
+                        HomePossession   = r.GetInt32(17),
+                        AwayPossession   = r.GetInt32(18),
+                        HomeFreeKicks    = r.GetInt32(19),
+                        AwayFreeKicks    = r.GetInt32(20),
+                        HomeYellows      = r.GetInt32(21),
+                        AwayYellows      = r.GetInt32(22),
+                        HomeReds         = r.GetInt32(23),
+                        AwayReds         = r.GetInt32(24)
                     };
             }
             catch { }

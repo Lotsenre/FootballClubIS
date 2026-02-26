@@ -27,6 +27,14 @@ namespace FootballClubIS.Services
         }
 
         /// <summary>
+        /// Возвращает путь к директории с изображениями.
+        /// </summary>
+        public static string? GetImageDir()
+        {
+            return Directory.Exists(_imageDir) ? _imageDir : null;
+        }
+
+        /// <summary>
         /// Конвертирует имя файла из БД в полный путь.
         /// Если файл не найден — возвращает null.
         /// </summary>

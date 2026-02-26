@@ -9,7 +9,8 @@
         ResizeMode="NoResize"
         AllowsTransparency="True"
         Background="Transparent"
-        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        Loaded="Window_Loaded">
 
     <Window.DataContext>
         <vm:LoginViewModel/>

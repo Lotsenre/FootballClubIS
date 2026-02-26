@@ -64,6 +64,14 @@ namespace FootballClubIS.ViewModels
             if (parameter is not DateTime date) return;
             if (date.Month != _currentMonth) return;
 
+            if (date.Date < DateTime.Today)
+            {
+                System.Windows.MessageBox.Show(
+                    "Нельзя добавить тренировку на прошедшую дату.",
+                    "Ошибка", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                return;
+            }
+
             var dlg = new AddTrainingDialog(date);
             if (dlg.ShowDialog() == true)
             {

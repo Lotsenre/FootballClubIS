@@ -103,12 +103,17 @@
                                                VerticalAlignment="Center"
                                                HorizontalAlignment="Center"/>
 
-                                    <!-- Name -->
-                                    <TextBlock Grid.Column="2"
-                                               Text="{Binding FullName}"
-                                               FontSize="13" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis"
-                                               Margin="4,0"/>
+                                    <!-- Name + unavailability icon -->
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0">
+                                        <TextBlock Text="{Binding FullName}"
+                                                   FontSize="13" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding UnavailableIcon}"
+                                                   FontSize="13" VerticalAlignment="Center"
+                                                   Margin="6,0,0,0"
+                                                   ToolTip="{Binding UnavailableReason}"
+                                                   Visibility="{Binding IsAvailable, Converter={StaticResource InverseBoolToVisibility}}"/>
+                                    </StackPanel>
 
                                     <!-- Position -->
                                     <TextBlock Grid.Column="3"

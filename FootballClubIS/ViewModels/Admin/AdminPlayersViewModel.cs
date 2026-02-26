@@ -181,7 +181,8 @@ namespace FootballClubIS.ViewModels.Admin
                         player.PlayerId, player.PersonId,
                         dlg.ResultFirstName, dlg.ResultLastName, dlg.ResultMiddleName,
                         dlg.ResultBirthDate, dlg.ResultNationality,
-                        dlg.ResultPositionId, dlg.ResultShirtNumber, dlg.ResultMarketValue);
+                        dlg.ResultPositionId, dlg.ResultShirtNumber, dlg.ResultMarketValue,
+                        dlg.ResultPhotoPath);
                     await LoadAsync();
                 }
                 catch (Exception ex)

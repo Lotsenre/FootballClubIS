@@ -18,6 +18,12 @@ namespace FootballClubIS.Views
             vm.LoginSucceeded += OnLoginSucceeded;
         }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            EmailBox.Focus();
+            EmailBox.CaretIndex = 0;
+        }
+
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             DragMove();

@@ -32,13 +32,19 @@
                 </Button>
             </Grid>
 
-            <!-- Tournament filter -->
-            <ComboBox Grid.Row="1" Margin="16,0,16,8"
-                      ItemsSource="{Binding TournamentFilters}"
-                      SelectedItem="{Binding SelectedTournament}"
-                      DisplayMemberPath="Name"
-                      Padding="8,6" FontSize="13"
-                      BorderBrush="#C8E6C9" BorderThickness="1"/>
+            <!-- Filters -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="16,0,16,8">
+                <ComboBox ItemsSource="{Binding SeasonFilters}"
+                          SelectedItem="{Binding SelectedSeason}"
+                          DisplayMemberPath="Name"
+                          Padding="8,6" FontSize="13" Width="200"
+                          BorderBrush="#C8E6C9" BorderThickness="1" Margin="0,0,8,0"/>
+                <ComboBox ItemsSource="{Binding TournamentFilters}"
+                          SelectedItem="{Binding SelectedTournament}"
+                          DisplayMemberPath="Name"
+                          Padding="8,6" FontSize="13" Width="280"
+                          BorderBrush="#C8E6C9" BorderThickness="1"/>
+            </StackPanel>
 
             <!-- Matches table -->
             <Border Grid.Row="2" Margin="16,0,16,12"

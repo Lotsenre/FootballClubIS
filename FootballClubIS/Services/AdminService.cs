@@ -224,7 +224,31 @@ WHERE id = @id";
             await cmd.ExecuteNonQueryAsync();
         }
 
-        public static async Task<List<AdminMatchItem>> GetMatchesAsync(int? tournamentSeasonId = null)
+        public class SeasonItem
+        {
+            public int Id { get; set; }
+            public string Name { get; set; } = "";
+            public override string ToString() => Name;
+        }
+
+        public static async Task<List<SeasonItem>> GetSeasonsAsync()
+        {
+            var result = new List<SeasonItem>();
+            await using var conn = DatabaseService.GetConnection();
+            await conn.OpenAsync();
+            const string sql = "SELECT id, name FROM seasons ORDER BY start_date DESC";
+            try
+            {
+                await using var cmd = new NpgsqlCommand(sql, conn);
+                await using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    result.Add(new SeasonItem { Id = r.GetInt32(0), Name = r.GetString(1) });
+            }
+            catch { }
+            return result;
+        }
+
+        public static async Task<List<AdminMatchItem>> GetMatchesAsync(int? tournamentSeasonId = null, int? seasonId = null)
         {
             var result = new List<AdminMatchItem>();
             await using var conn = DatabaseService.GetConnection();
@@ -244,14 +268,21 @@ JOIN clubs hc ON hc.id = m.home_club_id
 JOIN clubs ac ON ac.id = m.away_club_id
 LEFT JOIN tournament_seasons ts ON ts.id = m.tournament_season_id
 LEFT JOIN tournaments t ON t.id = ts.tournament_id";
+            var conditions = new System.Collections.Generic.List<string>();
             if (tournamentSeasonId.HasValue)
-                sql += " WHERE m.tournament_season_id = @tsId";
+                conditions.Add("m.tournament_season_id = @tsId");
+            if (seasonId.HasValue)
+                conditions.Add("ts.season_id = @sId");
+            if (conditions.Count > 0)
+                sql += " WHERE " + string.Join(" AND ", conditions);
             sql += " ORDER BY m.match_date DESC LIMIT 200";
             try
             {
                 await using var cmd = new NpgsqlCommand(sql, conn);
                 if (tournamentSeasonId.HasValue)
                     cmd.Parameters.AddWithValue("tsId", tournamentSeasonId.Value);
+                if (seasonId.HasValue)
+                    cmd.Parameters.AddWithValue("sId", seasonId.Value);
                 await using var r = await cmd.ExecuteReaderAsync();
                 while (await r.ReadAsync())
                     result.Add(new AdminMatchItem
@@ -290,6 +321,7 @@ SELECT ts.id,
 FROM tournament_seasons ts
 JOIN tournaments t ON t.id = ts.tournament_id
 JOIN seasons s ON s.id = ts.season_id
+WHERE t.type != 'friendly'
 ORDER BY s.start_date DESC, t.name";
             try
             {
@@ -390,17 +422,20 @@ ORDER BY per.last_name";
         public static async Task UpdatePlayerAsync(int playerId, int personId,
             string firstName, string lastName, string? middleName,
             DateTime? birthDate, string? nationality,
-            int? positionId, int? shirtNumber, decimal? marketValue)
+            int? positionId, int? shirtNumber, decimal? marketValue,
+            string? photoPath = null)
         {
             await using var conn = DatabaseService.GetConnection();
             await conn.OpenAsync();
 
             // Update person data
-            const string personSql = @"
+            var personSql = @"
 UPDATE persons SET first_name = @fn, last_name = @ln, middle_name = @mn,
                    birth_date = COALESCE(@bd, birth_date),
-                   nationality = COALESCE(@nat, nationality)
-WHERE id = @pid";
+                   nationality = COALESCE(@nat, nationality)";
+            if (photoPath != null)
+                personSql += ", photo_path = @photo";
+            personSql += " WHERE id = @pid";
             await using (var cmd = new NpgsqlCommand(personSql, conn))
             {
                 cmd.Parameters.AddWithValue("pid", personId);
@@ -409,6 +444,8 @@ WHERE id = @pid";
                 cmd.Parameters.AddWithValue("mn", (object?)middleName ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("bd", (object?)birthDate ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("nat", (object?)nationality ?? DBNull.Value);
+                if (photoPath != null)
+                    cmd.Parameters.AddWithValue("photo", photoPath);
                 await cmd.ExecuteNonQueryAsync();
             }
 
@@ -471,6 +508,67 @@ ON CONFLICT (player_id, valuation_date) DO UPDATE SET value_eur = @mv";
                         Name    = r.GetString(1),
                         City    = r.IsDBNull(2) ? "" : r.GetString(2),
                         Stadium = r.GetString(3)
+                    });
+            }
+            catch { }
+            return result;
+        }
+
+        public class TournamentStandingRow
+        {
+            public int    Position  { get; set; }
+            public string ClubName  { get; set; } = "";
+            public int    Played    { get; set; }
+            public int    Wins      { get; set; }
+            public int    Draws     { get; set; }
+            public int    Losses    { get; set; }
+            public int    GoalsFor  { get; set; }
+            public int    GoalsAgainst { get; set; }
+            public int    Points    { get; set; }
+            public string GoalDiffDisplay => GoalsFor - GoalsAgainst >= 0
+                ? $"+{GoalsFor - GoalsAgainst}" : $"{GoalsFor - GoalsAgainst}";
+        }
+
+        public static async Task<List<TournamentStandingRow>> GetTournamentStandingsAsync(int tournamentSeasonId)
+        {
+            var result = new List<TournamentStandingRow>();
+            await using var conn = DatabaseService.GetConnection();
+            await conn.OpenAsync();
+            const string sql = @"
+WITH club_stats AS (
+    SELECT c.id AS club_id, c.name AS club_name,
+           COUNT(m.id) AS played,
+           SUM(CASE WHEN (m.home_club_id=c.id AND m.home_score>m.away_score) OR (m.away_club_id=c.id AND m.away_score>m.home_score) THEN 1 ELSE 0 END) AS wins,
+           SUM(CASE WHEN m.home_score=m.away_score THEN 1 ELSE 0 END) AS draws,
+           SUM(CASE WHEN (m.home_club_id=c.id AND m.home_score<m.away_score) OR (m.away_club_id=c.id AND m.away_score<m.home_score) THEN 1 ELSE 0 END) AS losses,
+           SUM(CASE WHEN m.home_club_id=c.id THEN COALESCE(m.home_score,0) ELSE COALESCE(m.away_score,0) END) AS gf,
+           SUM(CASE WHEN m.home_club_id=c.id THEN COALESCE(m.away_score,0) ELSE COALESCE(m.home_score,0) END) AS ga
+    FROM clubs c
+    JOIN matches m ON m.tournament_season_id=@tsId AND m.status='finished' AND (m.home_club_id=c.id OR m.away_club_id=c.id)
+    GROUP BY c.id, c.name
+)
+SELECT club_name, played, wins, draws, losses, gf, ga,
+       (wins*3 + draws) AS points
+FROM club_stats
+ORDER BY points DESC, (gf-ga) DESC, gf DESC";
+            try
+            {
+                await using var cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("tsId", tournamentSeasonId);
+                await using var r = await cmd.ExecuteReaderAsync();
+                int pos = 1;
+                while (await r.ReadAsync())
+                    result.Add(new TournamentStandingRow
+                    {
+                        Position     = pos++,
+                        ClubName     = r.GetString(0),
+                        Played       = (int)(long)r.GetValue(1),
+                        Wins         = (int)(long)r.GetValue(2),
+                        Draws        = (int)(long)r.GetValue(3),
+                        Losses       = (int)(long)r.GetValue(4),
+                        GoalsFor     = (int)(long)r.GetValue(5),
+                        GoalsAgainst = (int)(long)r.GetValue(6),
+                        Points       = (int)(long)r.GetValue(7)
                     });
             }
             catch { }
@@ -654,6 +752,114 @@ VALUES (@mid, @pid, @ct::card_type, @min)";
             await conn.OpenAsync();
             await using var cmd = new NpgsqlCommand("DELETE FROM match_cards WHERE id = @id", conn);
             cmd.Parameters.AddWithValue("id", cardId);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        public class MatchExtendedStats
+        {
+            public int HomeShots         { get; set; }
+            public int AwayShots         { get; set; }
+            public int HomeShotsOnTarget { get; set; }
+            public int AwayShotsOnTarget { get; set; }
+            public int HomeFouls         { get; set; }
+            public int AwayFouls         { get; set; }
+            public int HomeCorners       { get; set; }
+            public int AwayCorners       { get; set; }
+            public int HomeOffsides      { get; set; }
+            public int AwayOffsides      { get; set; }
+            public int HomePossession    { get; set; }
+            public int AwayPossession    { get; set; }
+            public int HomeFreeKicks     { get; set; }
+            public int AwayFreeKicks     { get; set; }
+            public int HomeYellows       { get; set; }
+            public int AwayYellows       { get; set; }
+            public int HomeReds          { get; set; }
+            public int AwayReds          { get; set; }
+        }
+
+        public static async Task<MatchExtendedStats> GetMatchExtendedStatsAsync(int matchId)
+        {
+            var stats = new MatchExtendedStats();
+            await using var conn = DatabaseService.GetConnection();
+            await conn.OpenAsync();
+            const string sql = @"
+SELECT COALESCE(home_shots,0), COALESCE(away_shots,0),
+       COALESCE(home_shots_on_target,0), COALESCE(away_shots_on_target,0),
+       COALESCE(home_fouls,0), COALESCE(away_fouls,0),
+       COALESCE(home_corners,0), COALESCE(away_corners,0),
+       COALESCE(home_offsides,0), COALESCE(away_offsides,0),
+       COALESCE(home_possession,50), COALESCE(away_possession,50),
+       COALESCE(home_free_kicks,0), COALESCE(away_free_kicks,0),
+       COALESCE(home_yellows,0), COALESCE(away_yellows,0),
+       COALESCE(home_reds,0), COALESCE(away_reds,0)
+FROM matches WHERE id = @id";
+            try
+            {
+                await using var cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("id", matchId);
+                await using var r = await cmd.ExecuteReaderAsync();
+                if (await r.ReadAsync())
+                {
+                    stats.HomeShots         = r.GetInt32(0);
+                    stats.AwayShots         = r.GetInt32(1);
+                    stats.HomeShotsOnTarget = r.GetInt32(2);
+                    stats.AwayShotsOnTarget = r.GetInt32(3);
+                    stats.HomeFouls         = r.GetInt32(4);
+                    stats.AwayFouls         = r.GetInt32(5);
+                    stats.HomeCorners       = r.GetInt32(6);
+                    stats.AwayCorners       = r.GetInt32(7);
+                    stats.HomeOffsides      = r.GetInt32(8);
+                    stats.AwayOffsides      = r.GetInt32(9);
+                    stats.HomePossession    = r.GetInt32(10);
+                    stats.AwayPossession    = r.GetInt32(11);
+                    stats.HomeFreeKicks     = r.GetInt32(12);
+                    stats.AwayFreeKicks     = r.GetInt32(13);
+                    stats.HomeYellows       = r.GetInt32(14);
+                    stats.AwayYellows       = r.GetInt32(15);
+                    stats.HomeReds          = r.GetInt32(16);
+                    stats.AwayReds          = r.GetInt32(17);
+                }
+            }
+            catch { }
+            return stats;
+        }
+
+        public static async Task UpdateMatchExtendedStatsAsync(int matchId, MatchExtendedStats s)
+        {
+            await using var conn = DatabaseService.GetConnection();
+            await conn.OpenAsync();
+            const string sql = @"
+UPDATE matches SET
+    home_shots=@hs, away_shots=@as2,
+    home_shots_on_target=@hsot, away_shots_on_target=@asot,
+    home_fouls=@hf, away_fouls=@af,
+    home_corners=@hco, away_corners=@aco,
+    home_offsides=@hof, away_offsides=@aof,
+    home_possession=@hp, away_possession=@ap,
+    home_free_kicks=@hfk, away_free_kicks=@afk,
+    home_yellows=@hy, away_yellows=@ay,
+    home_reds=@hr, away_reds=@ar
+WHERE id=@id";
+            await using var cmd = new NpgsqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("id", matchId);
+            cmd.Parameters.AddWithValue("hs", s.HomeShots);
+            cmd.Parameters.AddWithValue("as2", s.AwayShots);
+            cmd.Parameters.AddWithValue("hsot", s.HomeShotsOnTarget);
+            cmd.Parameters.AddWithValue("asot", s.AwayShotsOnTarget);
+            cmd.Parameters.AddWithValue("hf", s.HomeFouls);
+            cmd.Parameters.AddWithValue("af", s.AwayFouls);
+            cmd.Parameters.AddWithValue("hco", s.HomeCorners);
+            cmd.Parameters.AddWithValue("aco", s.AwayCorners);
+            cmd.Parameters.AddWithValue("hof", s.HomeOffsides);
+            cmd.Parameters.AddWithValue("aof", s.AwayOffsides);
+            cmd.Parameters.AddWithValue("hp", s.HomePossession);
+            cmd.Parameters.AddWithValue("ap", s.AwayPossession);
+            cmd.Parameters.AddWithValue("hfk", s.HomeFreeKicks);
+            cmd.Parameters.AddWithValue("afk", s.AwayFreeKicks);
+            cmd.Parameters.AddWithValue("hy", s.HomeYellows);
+            cmd.Parameters.AddWithValue("ay", s.AwayYellows);
+            cmd.Parameters.AddWithValue("hr", s.HomeReds);
+            cmd.Parameters.AddWithValue("ar", s.AwayReds);
             await cmd.ExecuteNonQueryAsync();
         }
     }

@@ -165,12 +165,13 @@ ORDER BY m.match_date DESC";
             await conn.OpenAsync();
 
             const string sql = @"
-SELECT training_date, type::text, time_of_day::text
-FROM trainings
-WHERE coach_id = @cid
-  AND EXTRACT(YEAR  FROM training_date) = @year
-  AND EXTRACT(MONTH FROM training_date) = @month
-ORDER BY training_date";
+SELECT t.training_date, t.type::text, t.time_of_day::text
+FROM trainings t
+JOIN coach_contracts cc ON cc.coach_id = @cid AND cc.is_active = TRUE
+WHERE t.club_id = cc.club_id
+  AND EXTRACT(YEAR  FROM t.training_date) = @year
+  AND EXTRACT(MONTH FROM t.training_date) = @month
+ORDER BY t.training_date";
 
             await using var cmd = new NpgsqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("cid",   coachId);

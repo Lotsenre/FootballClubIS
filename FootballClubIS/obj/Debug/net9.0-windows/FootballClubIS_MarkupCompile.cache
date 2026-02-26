@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\Ernesto\Desktop\МАТВЕЕВ\FootballClubIS\App.xaml
-29-78268603
+34-2121436314
 22-2075574007
-84-1414471390
+901303380893
 218-233373042
-Themes\DarkTheme.xaml;Themes\LightTheme.xaml;Views\AddTrainingDialog.xaml;Views\AdminDashboardPage.xaml;Views\AdminMatchesPage.xaml;Views\AdminPlayersPage.xaml;Views\AdminReferencePage.xaml;Views\AdminTournamentsPage.xaml;Views\AdminUsersPage.xaml;Views\CoachContractPage.xaml;Views\CoachMatchesPage.xaml;Views\CoachPlayersPage.xaml;Views\CoachProfilePage.xaml;Views\CoachTrainingsPage.xaml;Views\FinanceContractsPage.xaml;Views\FinanceDashboardPage.xaml;Views\FinanceReportsPage.xaml;Views\FinanceSalaryPage.xaml;Views\FinanceTransferValuePage.xaml;Views\LoginWindow.xaml;Views\MainWindow.xaml;Views\MatchDetailWindow.xaml;Views\MatchLineupWindow.xaml;Views\PlayerContractPage.xaml;Views\PlayerMatchesPage.xaml;Views\PlayerProfilePage.xaml;Views\PlayerStatsWindow.xaml;Views\PlayerTrainingsPage.xaml;Views\TournamentsPage.xaml;
+Themes\DarkTheme.xaml;Themes\LightTheme.xaml;Views\AddTrainingDialog.xaml;Views\AdminDashboardPage.xaml;Views\AdminMatchesPage.xaml;Views\AdminPlayersPage.xaml;Views\AdminReferencePage.xaml;Views\AdminTournamentsPage.xaml;Views\AdminUsersPage.xaml;Views\CoachContractPage.xaml;Views\CoachMatchesPage.xaml;Views\CoachPlayersPage.xaml;Views\CoachProfilePage.xaml;Views\CoachTrainingsPage.xaml;Views\EditClubDialog.xaml;Views\EditMatchDialog.xaml;Views\EditPlayerDialog.xaml;Views\EditTournamentDialog.xaml;Views\FinanceContractsPage.xaml;Views\FinanceDashboardPage.xaml;Views\FinanceReportsPage.xaml;Views\FinanceSalaryPage.xaml;Views\FinanceTransferValuePage.xaml;Views\LoginWindow.xaml;Views\MainWindow.xaml;Views\MatchDetailWindow.xaml;Views\MatchLineupWindow.xaml;Views\MatchStatsDialog.xaml;Views\PlayerContractPage.xaml;Views\PlayerMatchesPage.xaml;Views\PlayerProfilePage.xaml;Views\PlayerStatsWindow.xaml;Views\PlayerTrainingsPage.xaml;Views\TournamentsPage.xaml;
 
 False
 

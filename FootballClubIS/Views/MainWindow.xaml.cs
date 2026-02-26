@@ -10,6 +10,7 @@ namespace FootballClubIS.Views
         public MainWindow(User user)
         {
             InitializeComponent();
+            Application.Current.MainWindow = this;
             var vm = new MainViewModel(user);
             DataContext = vm;
             vm.LogoutRequested += OnLogoutRequested;
@@ -24,6 +25,7 @@ namespace FootballClubIS.Views
         private void OnLogoutRequested()
         {
             var login = new LoginWindow();
+            Application.Current.MainWindow = login;
             login.Show();
             Close();
         }

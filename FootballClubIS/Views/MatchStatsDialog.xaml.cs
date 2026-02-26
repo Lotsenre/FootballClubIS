@@ -25,10 +25,6 @@ namespace FootballClubIS.Views
             {
                 _players = await AdminService.GetMatchPlayersAsync(_matchId);
                 GoalScorerCombo.ItemsSource = _players;
-                GoalAssistCombo.ItemsSource = new List<AdminService.MatchPlayerOption>(
-                    new[] { new AdminService.MatchPlayerOption { PlayerId = 0, FullName = "(без ассиста)" } })
-                    { Capacity = _players.Count + 1 };
-                // Rebuild assist list with empty option
                 var assistList = new List<AdminService.MatchPlayerOption>
                     { new() { PlayerId = 0, FullName = "(без ассиста)" } };
                 assistList.AddRange(_players);
@@ -40,10 +36,75 @@ namespace FootballClubIS.Views
 
                 await RefreshGoalsAsync();
                 await RefreshCardsAsync();
+                await LoadExtendedStatsAsync();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка загрузки: {ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private async System.Threading.Tasks.Task LoadExtendedStatsAsync()
+        {
+            var s = await AdminService.GetMatchExtendedStatsAsync(_matchId);
+            HomeShotsBox.Text         = s.HomeShots.ToString();
+            AwayShotsBox.Text         = s.AwayShots.ToString();
+            HomeShotsOnTargetBox.Text = s.HomeShotsOnTarget.ToString();
+            AwayShotsOnTargetBox.Text = s.AwayShotsOnTarget.ToString();
+            HomeFoulsBox.Text         = s.HomeFouls.ToString();
+            AwayFoulsBox.Text         = s.AwayFouls.ToString();
+            HomeCornersBox.Text       = s.HomeCorners.ToString();
+            AwayCornersBox.Text       = s.AwayCorners.ToString();
+            HomeOffsidesBox.Text      = s.HomeOffsides.ToString();
+            AwayOffsidesBox.Text      = s.AwayOffsides.ToString();
+            HomePossessionBox.Text    = s.HomePossession.ToString();
+            AwayPossessionBox.Text    = s.AwayPossession.ToString();
+            HomeFreeKicksBox.Text     = s.HomeFreeKicks.ToString();
+            AwayFreeKicksBox.Text     = s.AwayFreeKicks.ToString();
+            HomeYellowsBox.Text       = s.HomeYellows.ToString();
+            AwayYellowsBox.Text       = s.AwayYellows.ToString();
+            HomeRedsBox.Text          = s.HomeReds.ToString();
+            AwayRedsBox.Text          = s.AwayReds.ToString();
+        }
+
+        private async void SaveStats_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var s = new AdminService.MatchExtendedStats
+                {
+                    HomeShots         = int.Parse(HomeShotsBox.Text.Trim()),
+                    AwayShots         = int.Parse(AwayShotsBox.Text.Trim()),
+                    HomeShotsOnTarget = int.Parse(HomeShotsOnTargetBox.Text.Trim()),
+                    AwayShotsOnTarget = int.Parse(AwayShotsOnTargetBox.Text.Trim()),
+                    HomeFouls         = int.Parse(HomeFoulsBox.Text.Trim()),
+                    AwayFouls         = int.Parse(AwayFoulsBox.Text.Trim()),
+                    HomeCorners       = int.Parse(HomeCornersBox.Text.Trim()),
+                    AwayCorners       = int.Parse(AwayCornersBox.Text.Trim()),
+                    HomeOffsides      = int.Parse(HomeOffsidesBox.Text.Trim()),
+                    AwayOffsides      = int.Parse(AwayOffsidesBox.Text.Trim()),
+                    HomePossession    = int.Parse(HomePossessionBox.Text.Trim()),
+                    AwayPossession    = int.Parse(AwayPossessionBox.Text.Trim()),
+                    HomeFreeKicks     = int.Parse(HomeFreeKicksBox.Text.Trim()),
+                    AwayFreeKicks     = int.Parse(AwayFreeKicksBox.Text.Trim()),
+                    HomeYellows       = int.Parse(HomeYellowsBox.Text.Trim()),
+                    AwayYellows       = int.Parse(AwayYellowsBox.Text.Trim()),
+                    HomeReds          = int.Parse(HomeRedsBox.Text.Trim()),
+                    AwayReds          = int.Parse(AwayRedsBox.Text.Trim())
+                };
+                await AdminService.UpdateMatchExtendedStatsAsync(_matchId, s);
+                MessageBox.Show("Статистика сохранена.", "Успех",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Все поля должны содержать целые числа.", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка сохранения: {ex.Message}", "Ошибка",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
